@@ -122,8 +122,9 @@ section.skillContainer  tr.skillVals > td:last-child {
 
 @media (width <= 402px) {
     .skillContainer {
-   grid-template-columns: auto;
+        grid-template-columns: auto ;
         grid-template-rows: none;
         grid-auto-flow: row;
     }
+
 }

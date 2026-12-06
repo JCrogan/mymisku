@@ -1,0 +1,37 @@
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 10px;
+    width:100%;
+}
+nav button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width:30px;
+    height:30px;
+
+    background-color: transparent;
+    color: white;
+    border: transparent;
+    border-radius: 100%;
+  
+    cursor:pointer;
+}
+nav > :hover{
+    background-color: var(--background);
+    opacity: 85%;
+    color: var(--text);
+}
+nav > :nth-child(5):hover{
+    color: var(--red);
+}
+nav button > svg{
+    width:20px;
+    height:auto;
+}
+nav button:active {
+    transform: scale(0.92);
+}
+

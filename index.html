@@ -7,20 +7,95 @@
         <title>Project Miskatonic</title>
     </head>
     <body> 
-        <header>s</header>
+
+        <header>
+            <nav>
+                <button title="export character sheet" aria-label="export character sheet">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-480ZM202-65l-56-57 118-118h-90v-80h226v226h-80v-89L202-65Zm278-15v-80h240v-440H520v-200H240v400h-80v-480h400l240 240v560H480Z"/></svg>
+                </button>
+
+                <button title="import character sheet" aria-label="import character sheet">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M160-80v-800h400l240 240v240h-80v-200H520v-200H240v640h360v80H160Zm718 15L760-183v89h-80v-226h226v80h-90l118 118-56 57Zm-638-95v-640 640Z"/></svg>
+                </button>
+
+                <button title="save as pdf" aria-label="save as pdf" onclick="window.print()">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.75 15C5.13071 15 6.25 16.1193 6.25 17.5C6.25 18.8807 5.13071 20 3.75 20H2.5V21.25C2.5 21.6642 2.16421 22 1.75 22C1.33579 22 1 21.6642 1 21.25V15.75C1 15.3358 1.33579 15 1.75 15H3.75ZM2.5 18.5H3.75C4.30228 18.5 4.75 18.0523 4.75 17.5C4.75 16.9477 4.30228 16.5 3.75 16.5H2.5V18.5ZM9.25 15C10.7688 15 12 16.2312 12 17.75V19.25C12 20.7688 10.7688 22 9.25 22H7.75C7.33579 22 7 21.6642 7 21.25V15.75C7 15.3358 7.33579 15 7.75 15H9.25ZM8.5 20.5H9.25C9.94036 20.5 10.5 19.9404 10.5 19.25V17.75C10.5 17.0596 9.94036 16.5 9.25 16.5H8.5V20.5ZM16.75 15C17.1642 15 17.5 15.3358 17.5 15.75C17.5 16.1642 17.1642 16.5 16.75 16.5H14.5V18H16.25C16.6642 18 17 18.3358 17 18.75C17 19.1642 16.6642 19.5 16.25 19.5H14.5V21.25C14.5 21.6642 14.1642 22 13.75 22C13.3358 22 13 21.6642 13 21.25V15.75C13 15.3358 13.3358 15 13.75 15H16.75ZM12.1289 2C12.7256 2.00006 13.2978 2.23728 13.7197 2.65918L19.3408 8.28027C19.7627 8.70218 19.9999 9.27444 20 9.87109V19.5C20 20.8807 18.8807 22 17.5 22H15.3291C15.4374 21.7724 15.5 21.5188 15.5 21.25V20.5H17.5C18.0523 20.5 18.5 20.0523 18.5 19.5V10H14C12.8954 10 12 9.10457 12 8V3.5H6.5C5.94772 3.5 5.5 3.94772 5.5 4.5V14H4V4.5C4 3.11929 5.11929 2 6.5 2H12.1289ZM13.5 8C13.5 8.27614 13.7239 8.5 14 8.5H17.4395L13.5 4.56055V8Z" fill="currentColor"/></svg>
+                </button>
+
+                <button title="print character sheet" aria-label="print character sheet" onclick="window.print()">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor"><path d="M640-640v-120H320v120h-80v-200h480v200h-80Zm-480 80h640-640Zm560 100q17 0 28.5-11.5T760-500q0-17-11.5-28.5T720-540q-17 0-28.5 11.5T680-500q0 17 11.5 28.5T720-460Zm-80 260v-160H320v160h320Zm80 80H240v-160H80v-240q0-51 35-85.5t85-34.5h560q51 0 85.5 34.5T880-520v240H720v160Zm80-240v-160q0-17-11.5-28.5T760-560H200q-17 0-28.5 11.5T160-520v160h80v-80h480v80h80Z"/></svg>
+                </button>
+
+                <button title="reset character sheet" aria-label="reset character sheet">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" /><path d="m5.082 11.09 8.828 8.828" /></svg>
+                </button>
+            </nav>
+        </header>
         
         <main class="tilingPaper">
-                <div class="recordHeader">
-                    <div class="headerText">
-                        <p>Miskatonic University</p> 
-                        <p>Office of the Registrar</p>
-                        <p>Student Record</p>
-                        <p>PLEASE TYPE THIS FORM</p>
-                        <p>If no typewriter is available use ink BUT be sure ALL copies are legible.</p>
-                    </div>
+            <div class="recordHeader">
+                <div class="headerText">
+                    <p>Miskatonic University</p> 
+                    <p>Office of the Registrar</p>
+                    <p>PLEASE TYPE THIS FORM</p>
+                    <p>If no typewriter is available use ink BUT be sure ALL copies are legible.</p>
                 </div>
-             <section class="section">
-                <h4>1. Personal Information</h4>
+            </div>
+            <!-- student id dropdown -->
+            <hr>
+            
+            <section class="section" id="personalSec">
+            
+            <div class="grid">
+                <div class="col">
+                    <p class="sectionTitle">1. NAME</p> 
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent" id="lastName">(lastname)</p>
+                    <input type="text">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent" id="firstName">(first)</p>
+                    <input type="text">  
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent"id="middleName">(middle)</p>
+                    <input type="text">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent" id="sex">SEX</p>
+                    <input type="text">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent" id="age">AGE</p>
+                    <input type="text"> 
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent" id="dob">D.O.B.</p>
+                    <input type="text">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">PLACE OF BIRTH</p>
+                    <input type="text">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent" >RESIDENCE</p>
+                    <input type="text">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">RACE</p>
+                    <input type="text">
+                </div> 
+                <div class="col">
+                    <p class="stuNameComponent">AREA OF STUDY</p>
+                    <input type="text">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">ARCHETYPE</p>
+                    <input type="text">
+                </div>            
+            </div>
+
             </section>
 
              <section class="section">
@@ -44,14 +119,18 @@
             </section>
 
             <footer>
-                <h4 style="margin:-3px 10px 0 5px;">RF</h4>
-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <div>
+                <h4>RF</h4>
+                <div>
                     <p>FORM</p>
                     <p>5 MAY 55</p>
                 </div>
                 <h4>247</h4>
-                <p style="margin:2px 0 0 2px;">(PP. 1)</p>
+                <p>(PP. 1)</p>
                 <p>REPLACES EDITION OF 1 SEPT 52 WHICH<br>IS OBSOLETE</p>
+                </div>
+                <p>MISKATONIC UNIVERSITY<br>STUDENT RECORD</p>
+
             </footer>
         </main>
 
