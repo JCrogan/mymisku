@@ -1,0 +1,2274 @@
+
+Log in
+Sign up for free
+
+    This CSS creates a 12-column CSS Grid layout with 5 items. The interesting part is how :nth-child() and :nth-last-child() select different elements and position them in the grid.
+
+    Let's break it down.
+    1. The grid container
+    css
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 40px;
+      grid-gap: 10px;
+    }
+
+        display: grid: Turns the .grid element into a CSS Grid container.
+
+        grid-template-columns: repeat(12, 1fr): Creates 12 equal-width columns.
+
+        1fr: Means one fraction of the available space.
+
+        grid-auto-rows: 40px: Each automatically created row is 40px tall.
+
+        grid-gap: 10px: Adds 10px spacing between rows and columns.
+
+    Visually, imagine the grid like this:
+
+    12-column grid
+
+    1
+
+    2
+
+    3
+
+    4
+
+    5
+
+    6
+
+    7
+
+    8
+
+    9
+
+    10
+
+    11
+
+    12
+    2. Understanding :nth-child(-1n + 3)
+    css
+
+    .col:nth-child(-1n + 3) {
+      grid-column: span 4;
+    }
+
+    This selector targets the first three .col elements.
+
+    Let's understand the formula:
+
+        n represents a sequence starting at 0.
+
+        -1n counts backwards.
+
+        + 3 sets the upper limit.
+
+    The matching elements are:
+
+    Element
+    	
+
+    Matches?
+
+    First .col
+    	
+
+    Yes
+
+    Second .col
+    	
+
+    Yes
+
+    Third .col
+    	
+
+    Yes
+
+    Fourth .col
+    	
+
+    No
+
+    Fifth .col
+    	
+
+    No
+
+    grid-column: span 4 means each selected element occupies 4 columns.
+
+    So the first three elements fill the first row:
+
+    Row 1
+
+    1
+
+    2
+
+    3
+
+    Each item takes 4 of the 12 columns.
+
+    12 ÷ 4 = 3 items per row.
+    3. Understanding :nth-last-child(2)
+    css
+
+    .col:nth-last-child(2) {
+      grid-row-start: 2;
+      grid-column: 3 / span 4;
+    }
+
+    This selector targets the second-to-last child.
+
+    You have 5 elements:
+
+        First element
+
+        Second element
+
+        Third element
+
+        Fourth element ← second-to-last
+
+        Fifth element ← last
+
+    Therefore, this targets element 4.
+
+    Let's examine the properties:
+
+    grid-row-start: 2
+
+    Tells CSS to place this element starting on row 2.
+
+    grid-column: 3 / span 4
+
+    This means:
+
+        Start at grid column line 3.
+
+        Occupy 4 columns.
+
+    It will occupy columns 3, 4, 5 and 6.
+    4. Understanding :nth-last-child(1)
+    css
+
+    .col:nth-last-child(1) {
+      grid-row-start: 2;
+      grid-column: 7 / span 4;
+    }
+
+    This targets the last child (element 5).
+
+    It also starts on row 2, but:
+
+        Starts at column line 7.
+
+        Occupies 4 columns (columns 7–10).
+    5. Final result
+
+    Putting everything together, your layout looks like this:
+    Final CSS Grid layout
+
+    12 columns · 2 rows · 5 elements
+    1
+    2
+    3
+
+     
+    4
+    5
+
+     
+    The second row has two empty columns on the left and two on the right.
+
+    In other words:
+
+    Element
+    	
+
+    Row
+    	
+
+    Starting column
+    	
+
+    Columns occupied
+
+    1
+    	
+
+    1
+    	
+
+    1
+    	
+
+    4
+
+    2
+    	
+
+    1
+    	
+
+    5
+    	
+
+    4
+
+    3
+    	
+
+    1
+    	
+
+    9
+    	
+
+    4
+
+    4
+    	
+
+    2
+    	
+
+    3
+    	
+
+    4
+
+    5
+    	
+
+    2
+    	
+
+    7
+    	
+
+    4
+    6. The important concept to remember
+
+    There are three useful CSS concepts working together:
+
+        :nth-child() selects elements based on their position from the beginning.
+
+        :nth-last-child() selects elements based on their position from the end.
+
+        grid-column and grid-row-start control where those elements appear in the grid.
+
+    One particularly useful thing: CSS Grid lets you separate the HTML order from the visual layout. You don't need to change your HTML structure to position elements differently.
+
+    You can experiment with this by changing span 4 to span 6, or changing grid-column: 3 to grid-column: 1, and observing how the layout changes.
+
+    Great question!
+    css
+
+    .col:nth-child(1n + 3) {
+      grid-column: span 4;
+    }
+
+    This selects the third child and every child after it.
+    How does 1n + 3 work?
+
+    The formula is:
+
+        n starts at 0.
+
+        1n increments by 1 each time.
+
+        +3 sets the starting position.
+
+    Let's calculate:
+
+    n
+    	
+
+    Calculation
+    	
+
+    Child selected
+
+    0
+    	
+
+    1(0) + 3 = 3
+    	
+
+    3rd
+
+    1
+    	
+
+    1(1) + 3 = 4
+    	
+
+    4th
+
+    2
+    	
+
+    1(2) + 3 = 5
+    	
+
+    5th
+
+    3
+    	
+
+    1(3) + 3 = 6
+    	
+
+    6th
+
+    4
+    	
+
+    1(4) + 3 = 7
+    	
+
+    7th
+    Visual example
+
+    With your five HTML elements:
+    css
+
+    .col:nth-child(1n + 3) {
+      background-color: tomato;
+    }
+
+    1
+    Not selected
+    2
+    Not selected
+    3
+    Selected
+    4
+    Selected
+    5
+    Selected
+    Useful nth-child() patterns to remember
+
+    Selector
+    	
+
+    What it selects
+
+    :nth-child(1)
+    	
+
+    First child
+
+    :nth-child(2)
+    	
+
+    Second child
+
+    :nth-child(3n)
+    	
+
+    Every third child (3, 6, 9...)
+
+    :nth-child(2n)
+    	
+
+    Every even child
+
+    :nth-child(2n + 1)
+    	
+
+    Every odd child
+
+    :nth-child(n + 3)
+    	
+
+    Third child onwards
+
+    :nth-child(-n + 3)
+    	
+
+    First three children
+
+    :nth-child(1n + 3)
+    	
+
+    Third child onwards
+
+    Important: 1n + 3 and n + 3 are equivalent. The 1 is optional.
+
+    The trick is to remember that n generates a sequence, and the formula determines which child positions match.
+
+    The issue is that :nth-child(-1n + 4) does select the first four elements, but your CSS Grid layout doesn't necessarily place them all on the top row as you expect.
+
+    Let's break down what's happening.
+    1. Your selector is correct
+    css
+
+    .col:nth-child(-1n + 4) {
+      grid-column: span 3;
+    }
+
+    This selects:
+
+        Element 1
+
+        Element 2
+
+        Element 3
+
+        Element 4
+
+    Each element occupies 3 of your 12 grid columns.
+
+    Therefore:
+    12÷3=4
+    12÷3=4
+
+    You should get four elements on the first row.
+    2. The problem is your other selectors
+
+    You have:
+    css
+
+    .col:nth-last-child(2) {
+      grid-row-start: 2;
+      grid-column: 3 / span 4;
+    }
+
+    .col:nth-last-child(1) {
+      grid-row-start: 2;
+      grid-column: 7 / span 4;
+    }
+
+    These selectors target the last two elements and explicitly position them on row 2.
+
+    If you have five elements, your layout is:
+
+        Elements 1, 2, 3: first row.
+
+        Element 4: explicitly positioned on row 2.
+
+        Element 5: explicitly positioned on row 2.
+
+    Element 4 is being targeted by BOTH selectors:
+    css
+
+    :nth-child(-1n + 4)
+    :nth-last-child(2)
+
+    The second selector overrides its grid-column: span 3 because both have the same specificity, but it also explicitly sets its position.
+    3. How to fix it
+
+    If your goal is four elements on the first row and two elements on the second row, use this:
+    css
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 40px;
+      gap: 10px;
+    }
+
+    .col:nth-child(-n + 4) {
+      grid-column: span 3;
+    }
+
+    .col:nth-last-child(2) {
+      grid-row: 2;
+      grid-column: 3 / span 4;
+    }
+
+    .col:nth-last-child(1) {
+      grid-row: 2;
+      grid-column: 7 / span 4;
+    }
+
+    However, you need six elements in your HTML for this particular layout:
+
+    <div class="grid">
+      <div class="col"></div>
+      <div class="col"></div>
+      <div class="col"></div>
+      <div class="col"></div>
+      <div class="col"></div>
+      <div class="col"></div>
+    </div>
+
+    The result:
+    Expected layout
+    1
+    2
+    3
+    4
+    5
+    6
+    Four items on row 1, two centered items on row 2.
+
+    The key lesson: When using nth-child() and nth-last-child() together, remember that an element can match both selectors. Always check whether you're accidentally assigning conflicting grid properties to the same element.
+
+    Not quite. The correct CSS syntax depends on what you're trying to select.
+
+    If you want to select a .col element that contains an element with the ID sex, use:
+    css
+
+    .col:has(#sex) {
+      background-color: tomato;
+    }
+
+    How :has() works
+
+    :has() is called a relational pseudo-class. It lets you select an element based on what it contains (or other related elements).
+
+    For example:
+
+    <div class="col">
+      <div id="sex"></div>
+    </div>
+
+    css
+
+    .col:has(#sex) {
+      background-color: tomato;
+    }
+
+    This selects the .col because it contains #sex.
+
+    Other useful examples:
+    css
+
+    /* .col contains an element with class "active" */
+    .col:has(.active) {}
+
+    /* .col contains a paragraph */
+    .col:has(p) {}
+
+    /* .col contains a direct child with ID "sex" */
+    .col:has(> #sex) {}
+
+    /* .col contains a checked checkbox */
+    .col:has(input:checked) {}
+
+    Remember:
+
+        :has() checks for a matching related element.
+
+        #sex selects an element by ID.
+
+        .sex selects an element by class.
+
+    So your original syntax should be .col:has(#sex).
+
+    To select columns 2, 3, and 4, use:
+    css
+
+    .col:nth-child(n + 2):nth-child(-n + 4) {
+      /* styles */
+    }
+
+        :nth-child(n + 2) selects the 2nd child onwards.
+
+        :nth-child(-n + 4) selects up to the 4th child.
+
+    Together, they select only children 2, 3, and 4.
+
+    Log in for personalized, step-by-step guidance.
+    Log in
+    Sign up for free
+
+    To change the width of columns 2, 3, and 4 in your CSS Grid, change grid-column.
+
+    For example:
+    css
+
+    .col:nth-child(n + 2):nth-child(-n + 4) {
+      grid-column: span 4;
+    }
+
+    How span affects width
+
+    If your grid has 12 columns:
+
+    CSS
+    	
+
+    Width
+
+    span 2
+    	
+
+    2 grid columns
+
+    span 3
+    	
+
+    3 grid columns
+
+    span 4
+    	
+
+    4 grid columns
+
+    span 6
+    	
+
+    6 grid columns
+
+    span 12
+    	
+
+    Full width
+
+    Alternatively, if you want to change the actual width of all grid columns, use:
+    css
+
+    .grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    Are you trying to change the width of individual .col elements or the width of the grid's underlying columns?
+
+    You can increase the number of grid columns from 13 to, say, 16 or 24 without changing the visual layout, but you need to adjust the span values proportionally.
+
+    The important thing is to preserve the same proportions.
+    1. Your current layout (13 columns)
+
+    You currently have:
+    css
+
+    .grid {
+      grid-template-columns: repeat(13, 1fr);
+    }
+
+    Your layout roughly distributes the elements like this:
+
+        First element: 1 column.
+
+        Elements 2–4: 3 columns each.
+
+        Elements 8–13: 3 columns each, with element 10 using 4 columns.
+    2. Increase to 26 columns
+
+    Doubling the number of columns makes it easy to preserve the proportions: simply double the spans.
+    css
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(26, 1fr);
+      grid-auto-rows: min-content;
+      gap: 0;
+    }
+
+    .col:first-child {
+      grid-column: span 2;
+      text-wrap: nowrap;
+    }
+
+    .col:nth-child(n + 2):nth-child(-n + 4) {
+      grid-column: span 6;
+    }
+
+    .col:nth-child(n + 8):nth-child(-n + 13) {
+      grid-row-start: 2;
+      grid-column: span 6;
+      border-right: solid 1px var(--red);
+    }
+
+    .col:nth-child(10) {
+      grid-row-start: 2;
+      grid-column: span 8 !important;
+      border-right: none !important;
+    }
+
+    3. General rule
+
+    Original (13 columns)
+    	
+
+    New (26 columns)
+
+    span 1
+    	
+
+    span 2
+
+    span 3
+    	
+
+    span 6
+
+    span 4
+    	
+
+    span 8
+    Same proportions
+
+    The visual widths remain proportional because both the total column count and individual spans have doubled.
+    4. One important consideration
+
+    Your CSS currently has:
+    css
+
+    .col:nth-child(n + 8):nth-child(-n + 13)
+
+    This selects elements 8 through 13, but elements 2–4 are positioned automatically.
+
+    If you want to preserve the exact positioning of every element, increasing the column count proportionally is the safest approach.
+
+    My recommendation: Use 26 columns rather than 16. It gives you twice the positioning precision without changing the existing proportions.
+
+    You need to log in to generate an image.
+
+    Once you're logged in, I can create a visual CSS Grid diagram showing your 13-column or 26-column layout, including column spans and element positioning.
+
+    Do you mean the HTML <img> tag or the CSS background-image property?
+
+    The HTML <img> tag is used to display an image on a webpage.
+    Basic syntax
+
+    <img src="image.jpg" alt="Description of image">
+
+    Common attributes
+
+    <img
+      src="image.jpg"
+      alt="Profile photo"
+      width="300"
+      height="200"
+    >
+
+        src: Image path or URL.
+
+        alt: Alternative text if the image cannot load (also useful for accessibility).
+
+        width: Image width.
+
+        height: Image height.
+    Styling with CSS
+    css
+
+    img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    Useful object-fit values:
+
+        cover: Fills the container, cropping if necessary.
+
+        contain: Shows the entire image without cropping.
+
+        fill: Stretches the image to fit.
+
+    Example:
+
+    <div class="col">
+      <img src="photo.jpg" alt="My photo">
+    </div>
+
+    You can extend your existing localStorage system to save additional text boxes without having to create a separate storage system for each one.
+
+    In fact, your current code already has most of what you need.
+
+    The key is to:
+
+        Give each additional textbox a class or identifiable selector.
+
+        Read its value inside updateSkill().
+
+        Save that value in the existing skills[skillIndex] object.
+
+        Restore it inside loadSkills().
+    1. Add another textbox to your HTML template
+
+    For example, let's say you want to add a textbox for notes to each skill.
+
+    Inside your skillTemplate, add:
+
+    <div class="skill">
+        ...
+
+        <input type="text" class="reg">
+        <input type="text" class="half">
+        <input type="text" class="fifth">
+
+        <input type="text" class="skillNotes" placeholder="Notes">
+    </div>
+
+    You can also add textboxes outside the .skill elements. I'll explain that below.
+    2. Modify updateSkill()
+
+    Find this section:
+    javascript
+
+    let skills = JSON.parse(localStorage.getItem("skills"));
+    if (skills === null){skills={};}
+
+    skills[skillIndex] = {
+        isChecked: chkBx.checked,
+        reg: regVal,
+        customSkillName: usrSkillName ? usrSkillName.value : ""
+    };
+
+    localStorage.setItem("skills", JSON.stringify(skills));
+
+    Change it to:
+    javascript
+
+    let skills = JSON.parse(localStorage.getItem("skills")) || {};
+
+    const notes = skill.querySelector(".skillNotes");
+
+    skills[skillIndex] = {
+        isChecked: chkBx.checked,
+        reg: regVal,
+        customSkillName: usrSkillName ? usrSkillName.value : "",
+        notes: notes ? notes.value : ""
+    };
+
+    localStorage.setItem("skills", JSON.stringify(skills));
+
+    Now the notes textbox will be saved alongside the other information.
+    3. Modify loadSkills()
+
+    Inside your loadSkills() function, find:
+    javascript
+
+    const usrSkillName = skill.querySelector(".skillNameIn");
+
+    Add:
+    javascript
+
+    const notes = skill.querySelector(".skillNotes");
+
+    Then find where you restore your custom skill name:
+    javascript
+
+    if (usrSkillName) {
+        if(curSkill.customSkillName!==undefined)
+        {
+            usrSkillName.value = curSkill.customSkillName;
+        }
+        else
+        {
+            usrSkillName.value = "";
+        }
+    }
+
+    Add:
+    javascript
+
+    if (notes) {
+        notes.value = curSkill.notes || "";
+    }
+
+    That's it!
+    4. Important: Your existing event listeners already handle this
+
+    You currently have:
+    javascript
+
+    document.querySelectorAll(".skill").forEach(skill => {
+        skill.addEventListener("input", updateSkill);
+        skill.addEventListener("change", updateSkill);
+    });
+
+    Because the new textbox is inside .skill, you don't need to add another event listener.
+
+    Typing into .skillNotes will automatically trigger updateSkill() and save its value.
+    5. What if the textboxes are outside .skill?
+
+    For example, suppose you have these elsewhere in your HTML:
+
+    <input type="text" id="characterName">
+    <input type="text" id="occupation">
+    <input type="text" id="age">
+
+    These aren't inside .skill, so your existing event listeners won't detect them.
+
+    You can save them separately using the same localStorage key:
+    javascript
+
+    const characterFields = ["characterName", "occupation", "age"];
+
+    characterFields.forEach(id => {
+        const field = document.getElementById(id);
+
+        field.addEventListener("input", () => {
+            let character = JSON.parse(localStorage.getItem("character")) || {};
+
+            character[id] = field.value;
+
+            localStorage.setItem("character", JSON.stringify(character));
+        });
+    });
+
+    And load them:
+    javascript
+
+    function loadCharacter() {
+        const character = JSON.parse(localStorage.getItem("character")) || {};
+
+        ["characterName", "occupation", "age"].forEach(id => {
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.value = character[id] || "";
+            }
+        });
+    }
+
+    Call loadCharacter() after the HTML has loaded.
+    My recommendation
+
+    For your character sheet, I'd organize localStorage into two main objects:
+
+    localStorage key
+    	
+
+    Stores
+
+    skills
+    	
+
+    Skill values, checkboxes, custom skill names and notes
+
+    character
+    	
+
+    Character name, occupation, age, characteristics and other fields
+
+    This keeps your code organized and makes it easier to add new fields later without interfering with your existing skill-saving functionality.
+
+    Ah, understood. Your .skill elements are generated dynamically, but your .personalSec section is a separate part of the character sheet with its own textboxes.
+
+    You can use the same localStorage approach, but I would give the personal information its own storage object.
+
+    The advantage is that you can save as many textboxes as you want without modifying your existing createSkills() function.
+    1. Give your textboxes IDs
+
+    For example:
+
+    <section class="section" id="personalSec">
+
+        <div class="grid">
+            <div class="col">
+                <p class="sectionTitle">1. NAME</p>
+            </div>
+
+            <div class="col">
+                <p class="stuNameComponent" id="lastName">(lastname)</p>
+                <input type="text" id="lastNameInput">
+            </div>
+
+            <div class="col">
+                <p>FIRST NAME</p>
+                <input type="text" id="firstNameInput">
+            </div>
+
+        </div>
+    </section>
+
+    2. Create a save function
+    javascript
+
+    function savePersonalInfo() {
+
+        let personalInfo = {};
+
+        document.querySelectorAll("#personalSec input").forEach(input => {
+
+            personalInfo[input.id] = input.value;
+
+        });
+
+        localStorage.setItem("personalInfo", JSON.stringify(personalInfo));
+    }
+
+    This automatically collects every input inside #personalSec.
+
+    For example, your saved data will look like:
+    json
+
+    {
+        "lastNameInput": "Smith",
+        "firstNameInput": "John"
+    }
+
+    3. Create a load function
+    javascript
+
+    function loadPersonalInfo() {
+
+        let personalInfo = JSON.parse(localStorage.getItem("personalInfo")) || {};
+
+        document.querySelectorAll("#personalSec input").forEach(input => {
+
+            if (personalInfo[input.id] !== undefined) {
+                input.value = personalInfo[input.id];
+            }
+
+        });
+    }
+
+    4. Add event listeners
+    javascript
+
+    document.querySelectorAll("#personalSec input").forEach(input => {
+
+        input.addEventListener("input", savePersonalInfo);
+
+    });
+
+    5. Load everything when the page opens
+
+    You already have:
+    javascript
+
+    window.onload = createSkills;
+
+    You can change it to:
+    javascript
+
+    window.onload = function() {
+
+        createSkills();
+        loadPersonalInfo();
+
+    };
+
+    Your existing createSkills() function can remain unchanged.
+    Why I recommend this approach
+
+    The important part is this:
+    javascript
+
+    document.querySelectorAll("#personalSec input")
+
+    Instead of manually selecting every textbox, JavaScript finds all the inputs inside your personal information section.
+
+    That means you can add:
+
+    <input type="text" id="age">
+    <input type="text" id="occupation">
+    <input type="text" id="birthplace">
+    <input type="text" id="residence">
+
+    And they will automatically be saved and loaded.
+
+    One important detail: Every input needs a unique id, otherwise one textbox could overwrite another in localStorage.
+
+    You can use exactly the same approach for other sections of your character sheet by giving each section its own storage key.
+
+    You can export your entire localStorage into a JSON file and download it to your computer. This is useful for backing up your character sheet or transferring it to another browser/device.
+
+    Since you're storing your information under keys like "skills" and "personalInfo", you can export everything at once.
+    1. Export all localStorage
+    javascript
+
+    function exportCharacter() {
+
+        const data = {};
+
+        // Collect everything from localStorage
+        for (let i = 0; i < localStorage.length; i++) {
+
+            const key = localStorage.key(i);
+
+            data[key] = localStorage.getItem(key);
+
+        }
+
+        // Convert to JSON
+        const json = JSON.stringify(data, null, 4);
+
+        // Create downloadable file
+        const blob = new Blob([json], { type: "application/json" });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "characterSheet.json";
+
+        link.click();
+
+        URL.revokeObjectURL(url);
+    }
+
+    2. Add an export button
+
+    <button onclick="exportCharacter()">Export Character</button>
+
+    When clicked, it downloads:
+
+    characterSheet.json
+
+    JSON backup file
+    Export
+    3. Import the file later (restore)
+
+    You can also create an import function to restore the character sheet.
+
+    HTML:
+
+    <input type="file" id="importFile" accept=".json">
+
+    JavaScript:
+    javascript
+
+    document.getElementById("importFile").addEventListener("change", function(event) {
+
+        const file = event.target.files[0];
+
+        if (!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+
+            const data = JSON.parse(e.target.result);
+
+            // Restore localStorage
+            Object.keys(data).forEach(key => {
+                localStorage.setItem(key, data[key]);
+            });
+
+            // Refresh the page to load restored data
+            location.reload();
+
+        };
+
+        reader.readAsText(file);
+
+    });
+
+    4. What your backup contains
+
+    For example, if your localStorage contains:
+
+    Key
+    	
+
+    Information
+
+    skills
+    	
+
+    Skill values and checkboxes
+
+    personalInfo
+    	
+
+    Name, age, occupation
+
+    character
+    	
+
+    Other character information
+
+    All of these are exported into one JSON file.
+
+    Important: This exports all localStorage data for your website's current origin, not just your character sheet. If you store unrelated information there, it will be included too.
+
+    My recommendation is to keep both functions: Export Character and Import Character. This gives your character sheet a portable backup system.
+
+    Absolutely. Since you're building a character sheet with JavaScript, HTML and CSS, I'd recommend studying the individual browser APIs that make exporting and importing possible rather than just memorizing the code.
+
+    Here is a learning path, using mostly free documentation from MDN Web Docs.
+    1. Recommended readings
+    MDN — Présentation de la documentation JavaScript | by Julien/Sphinx | Medium
+     
+
+    1. Web Storage API — MDN
+    Start here
+
+    Learn how localStorage works, how to retrieve stored values, and how to manipulate stored data.
+    Using the Web Storage API 
+    Json, tipo de archivo, icono, png | PNGWing
+     
+
+    2. JSON — MDN
+
+    Learn how JavaScript objects are converted into JSON strings and back again.
+
+    Focus on:
+
+        JSON.stringify()
+
+        JSON.parse()
+    JavaScript JSON reference 
+    Js file - Free files and folders icons
+     
+
+    3. File API — MDN
+
+    Learn how JavaScript interacts with files on a user's computer.
+
+    Focus on:
+
+        File
+
+        FileReader
+
+        readAsText()
+    File API 
+    MDN Logo PNG Vector (SVG) Free Download
+     
+
+    4. Blob — MDN
+
+    This is particularly important for your export function.
+
+    Learn how to create a file from JavaScript data.
+
+    Focus on:
+
+        new Blob()
+
+        MIME types
+
+        Blob objects
+    Blob documentation 
+    Url - Free multimedia icons
+     
+
+    5. URL.createObjectURL() — MDN
+
+    Understand how a Blob becomes a temporary URL that a browser can download.
+
+    Focus on:
+
+        URL.createObjectURL()
+
+        URL.revokeObjectURL()
+    Blob URLs 
+    HTML-Bild-Uploader: Eine nützliche Anleitung | HackerNoon
+     
+
+    6. FileReader.readAsText() — MDN
+
+    Understand how your import function reads a JSON file selected by the user.
+    FileReader.readAsText() 
+    2. Understand how export and import work
+
+    Your export/import system is essentially two processes.
+
+    Export process
+
+        localStorage
+
+        Retrieve your saved character information.
+
+        JSON.stringify()
+
+        Convert the information into a JSON string.
+
+        Blob()
+
+        Turn the string into a file-like object.
+
+        URL.createObjectURL()
+
+        Create a temporary URL for the file.
+
+        HTML anchor (<a>)
+
+        Trigger the download.
+
+    Import process
+
+        <input type="file">
+
+        Let the user select a JSON file.
+
+        FileReader
+
+        Read the selected file.
+
+        JSON.parse()
+
+        Convert the JSON string back into a JavaScript object.
+
+        localStorage.setItem()
+
+        Save the imported information.
+
+        Load your character sheet
+
+        Populate the HTML fields with the restored information.
+    3. Practice exercises
+
+    I'd recommend doing these in order. Try solving them yourself before looking at your existing export/import code.
+
+    Your learning checklist
+    0/6 completed
+    1. Export a simple object
+    Create a JavaScript object containing a name, age and occupation. Convert it into a JSON string using JSON.stringify().
+    2. Save the JSON
+    Save that JSON string in localStorage and retrieve it using getItem().
+    3. Create a downloadable file
+    Use Blob() and URL.createObjectURL() to download your JSON as a file.
+    4. Read a JSON file
+    Create an input type=file and use FileReader to read the selected file.
+    5. Restore the object
+    Use JSON.parse() to turn the imported text back into an object.
+    6. Build a backup system
+    Combine everything to export and import your character sheet, including skills and personal information.
+    4. A few additional concepts worth learning
+
+    Once you've understood those six topics, I'd recommend studying:
+
+        DOM manipulation: querySelectorAll(), createElement(), appendChild().
+
+        Events: addEventListener() and the change event.
+
+        Error handling: try...catch when parsing imported JSON.
+
+        Data validation: Checking that an imported file contains the expected character information before overwriting existing data.
+
+    These will help you make your character sheet more robust.
+
+    My advice: Start with the Web Storage API and JSON. Once you understand those two, the export/import process becomes much easier to understand because the remaining APIs are essentially just handling the file download and upload.
+
+    Absolutely. I've kept your original code and functionality intact, but added comments explaining what each part does, why it is needed, and how the different JavaScript concepts work together.
+
+    I've written the comments as if you're learning JavaScript, rather than assuming you already understand everything.
+    Some important concepts to understand
+
+    There are a few JavaScript concepts in your code that are particularly important. I'd spend some time understanding these because you'll use them throughout your character sheet.
+    1. Objects and arrays
+
+    Your skills are stored in an array of objects:
+    javascript
+
+    const skills = [
+        { name: "Accounting", base: 5 },
+        { name: "Appraise", base: 5 }
+    ];
+
+    Think of it this way:
+
+        Array = a list of things.
+
+        Object = a collection of properties describing one thing.
+
+    You access them like this:
+    javascript
+
+    skills[0].name; // Accounting
+    skills[1].base; // 5
+
+    2. Template literals
+
+    This is how you're dynamically creating HTML:
+    javascript
+
+    let skillName = `<p>${skills[i].name}</p>`;
+
+    The backticks allow you to insert JavaScript expressions using ${}.
+
+    Without template literals, you'd have to concatenate strings:
+    javascript
+
+    let skillName = "<p>" + skills[i].name + "</p>";
+
+    3. Event listeners
+
+    This is how your code detects user interaction:
+    javascript
+
+    skill.addEventListener("input", updateSkill);
+
+    It means:
+
+    "When something happens inside this skill that triggers an input event, execute updateSkill."
+
+    The event parameter gives you information about what happened.
+
+    For example:
+    javascript
+
+    event.target
+
+    Identifies the specific element that triggered the event.
+    4. localStorage and JSON
+
+    This is probably the most important concept for your project.
+
+    Saving information
+
+    JavaScript object
+
+    { reg: "50", isChecked: true }
+
+    JSON.stringify()
+
+    JSON string
+
+    "{\"reg\":\"50\",\"isChecked\":true}"
+
+    localStorage.setItem()
+
+    Browser storage
+
+    Loading information
+
+    The process happens in reverse:
+
+    getItem() → JSON.parse() → JavaScript object → HTML inputs.
+    5. A few things worth improving later
+
+    Your code works, but there are a few things I'd revisit as you develop your skills:
+
+        window.onload: Consider DOMContentLoaded if you only need to wait for the HTML rather than images and other resources.
+
+        Repeated HTML generation: Using innerHTML += can recreate existing child elements. Consider a dedicated container or insertAdjacentHTML().
+
+        Regular value calculation: Currently, regVal is retrieved before you remove non-numeric characters. This means the saved value can differ from the displayed value when invalid characters are entered.
+
+        Saving checkbox changes: Your current code saves every skill whenever an input or checkbox changes, which is fine, but you could make the logic more targeted later.
+
+        Deleting saved information: Your deletion logic could be improved to avoid leaving an empty entry in localStorage when a skill is cleared.
+
+    My biggest recommendation: Spend time understanding event.target, closest(), dataset, querySelector(), and JSON.parse() / JSON.stringify(). These are the building blocks of much of the functionality you're creating.
+
+    Absolutely. Let's do this one step at a time. I'll explain what we're writing, why we're writing it, and what each part does. We'll build on your existing code rather than replacing it.
+
+    Our goal is to save all textboxes inside #personalSec to localStorage, then restore them when the page reloads.
+    Step 1 — Give your inputs an ID
+
+    Let's start with your existing HTML:
+
+    <section class="section" id="personalSec">
+
+        <div class="grid">
+
+            <div class="col">
+                <p class="sectionTitle">1. NAME</p>
+            </div>
+
+            <div class="col">
+                <p class="stuNameComponent" id="lastName">(lastname)</p>
+                <input type="text" id="lastNameInput">
+            </div>
+
+        </div>
+
+    </section>
+
+    Notice that I added:
+
+    id="lastNameInput"
+
+    Why?
+
+    An ID gives each input a unique identifier.
+
+    JavaScript can use that ID to find the input and identify which information it contains.
+
+    For example:
+    javascript
+
+    document.querySelector("#lastNameInput");
+
+    This finds the input with that ID.
+
+    You can retrieve what the user typed using:
+    javascript
+
+    document.querySelector("#lastNameInput").value;
+
+    Step 2 — Let's retrieve the input's value
+
+    Before saving anything, let's make sure we can retrieve the information.
+
+    Add this JavaScript:
+    javascript
+
+    const lastName = document.querySelector("#lastNameInput");
+
+    console.log(lastName.value);
+
+    Now:
+
+        Open your webpage.
+
+        Type something into the last name textbox.
+
+        Open your browser's developer console.
+
+        Check what gets printed.
+    Your first milestone
+
+    You should see whatever you typed printed in the console.
+
+    Let's stop here for now.
+
+    Try Step 1 and Step 2.
+
+    Does console.log(lastName.value) successfully display what you type into the textbox?
+
+    Once that works, we'll move on to saving it in localStorage.
+
+    Great! Now let's move to Step 3 — Saving the input to localStorage.
+    Step 3 — Create an object to store the information
+
+    We want to save the last name under a key called "personalInfo".
+
+    First, let's create an object:
+    javascript
+
+    let personalInfo = {
+        lastName: lastName.value
+    };
+
+    What does this do?
+
+        personalInfo is our object.
+
+        lastName is the property name.
+
+        lastName.value retrieves whatever the user typed.
+
+    For example, if the user types Smith, our object looks like:
+    javascript
+
+    {
+        lastName: "Smith"
+    }
+
+    Step 4 — Convert the object into a string
+
+    Remember, localStorage stores strings, not JavaScript objects.
+
+    We use JSON.stringify() to convert our object:
+    javascript
+
+    let savedInfo = JSON.stringify(personalInfo);
+
+    Now savedInfo contains a JSON string.
+    Step 5 — Save it!
+    javascript
+
+    localStorage.setItem("personalInfo", savedInfo);
+
+    This saves the information in your browser.
+    Put everything together
+    javascript
+
+    const lastName = document.querySelector("#lastNameInput");
+
+    function savePersonalInfo() {
+
+        let personalInfo = {
+            lastName: lastName.value
+        };
+
+        let savedInfo = JSON.stringify(personalInfo);
+
+        localStorage.setItem("personalInfo", savedInfo);
+    }
+
+    Now let's make it save whenever you type:
+    javascript
+
+    lastName.addEventListener("input", savePersonalInfo);
+
+    Test it
+
+        Type a last name.
+
+        Open Developer Tools.
+
+        Go to Application (Chrome) → Local Storage.
+
+        Find personalInfo.
+
+    You should see something like:
+
+    Local Storage
+
+    KEY
+
+    VALUE
+
+    personalInfo
+
+    You want to use an input event listener. This detects changes as the user types, rather than waiting for the page to reload.
+
+    You already have your savePersonalInfo() function, so it's very simple.
+    1. Add the event listener
+    javascript
+
+    lastName.addEventListener("input", savePersonalInfo);
+
+    2. How it works
+    javascript
+
+    const lastName = document.querySelector("#lastNameInput");
+
+    function savePersonalInfo() {
+
+        let personalInfo = {
+            lastName: lastName.value
+        };
+
+        localStorage.setItem("personalInfo", JSON.stringify(personalInfo));
+    }
+
+    // Listen for changes to the textbox
+    lastName.addEventListener("input", savePersonalInfo);
+
+    Here's what happens:
+
+        The user types a letter.
+
+        The input event fires.
+
+        savePersonalInfo() runs.
+
+        The current textbox value is retrieved.
+
+        The updated information is saved to localStorage.
+
+    A useful distinction:
+
+    Event
+    	
+
+    When it fires
+
+    input
+    	
+
+    Whenever the user changes the textbox value
+
+    change
+    	
+
+    When the user commits the change, usually by leaving the textbox
+
+    For your character sheet, I'd use input because it keeps localStorage updated as the user types.
+
+    One thing to remember: This listener needs to be attached after the HTML input exists in the DOM.
+
+    Yes! This is actually a much better approach for your character sheet. You can use querySelectorAll() to find every input inside #personalSec, then use forEach() to attach an event listener to each one.
+
+    This means you won't need to write a separate event listener for every textbox.
+    Step 1 — Select all inputs inside the container
+    javascript
+
+    const personalInputs = document.querySelectorAll("#personalSec input");
+
+    Breaking this down:
+
+        querySelectorAll() finds all matching elements.
+
+        #personalSec limits the search to your personal information section.
+
+        input selects all input elements inside it.
+
+    Unlike querySelector(), which finds only the first matching element, querySelectorAll() returns a collection of all matching elements.
+    Step 2 — Loop through the inputs
+
+    We can use forEach():
+    javascript
+
+    personalInputs.forEach(input => {
+
+        input.addEventListener("input", savePersonalInfo);
+
+    });
+
+    What happens here?
+
+        forEach() goes through every input.
+
+        Each input is temporarily represented by the variable input.
+
+        We attach an event listener to that input.
+
+        Whenever that input changes, savePersonalInfo() runs.
+    Step 3 — Modify your save function
+
+    Now we need to modify savePersonalInfo() so it collects all the inputs rather than just the last name.
+    javascript
+
+    function savePersonalInfo() {
+
+        let personalInfo = {};
+
+        personalInputs.forEach(input => {
+
+            personalInfo[input.id] = input.value;
+
+        });
+
+        localStorage.setItem("personalInfo", JSON.stringify(personalInfo));
+
+    }
+
+    The interesting part is:
+    javascript
+
+    personalInfo[input.id] = input.value;
+
+    This dynamically creates properties inside your object.
+
+    For example, if your HTML contains:
+
+    <section id="personalSec">
+
+        <input type="text" id="lastNameInput">
+        <input type="text" id="firstNameInput">
+        <input type="text" id="occupationInput">
+
+    </section>
+
+    And the user enters:
+
+        Smith
+
+        John
+
+        Detective
+
+    Your saved object becomes:
+    javascript
+
+    {
+        lastNameInput: "Smith",
+        firstNameInput: "John",
+        occupationInput: "Detective"
+    }
+
+    You didn't have to manually specify any of those properties!
+    Step 4 — Put it together
+
+    Here's the complete code:
+    javascript
+
+    const personalInputs = document.querySelectorAll("#personalSec input");
+
+    // Loop through all inputs and attach an event listener
+    personalInputs.forEach(input => {
+
+        input.addEventListener("input", savePersonalInfo);
+
+    });
+
+
+    function savePersonalInfo() {
+
+        let personalInfo = {};
+
+        // Loop through all inputs and collect their values
+        personalInputs.forEach(input => {
+
+            personalInfo[input.id] = input.value;
+
+        });
+
+        // Save the object to localStorage
+        localStorage.setItem("personalInfo", JSON.stringify(personalInfo));
+
+    }
+
+    A little challenge for you
+
+    Before we move on to loading the information, consider this:
+
+    You currently have:
+    javascript
+
+    personalInputs.forEach(input => {
+        input.addEventListener("input", savePersonalInfo);
+    });
+
+    Why do you think we put the event listener inside the forEach() loop rather than outside it?
+
+    Think about what input represents in each iteration. This is an important concept to understand when working with multiple HTML elements.
+
+    You're very close! Your overall logic is correct, and you've understood how to combine querySelectorAll(), forEach() and event listeners.
+
+    There are just two things to fix.
+    1. Typo in querySelectorAll()
+
+    You wrote:
+    javascript
+
+    const personalInputs = document.querySelectorALL("#personalSec input");
+
+    JavaScript is case-sensitive, so querySelectorALL won't work.
+
+    It should be:
+    javascript
+
+    const personalInputs = document.querySelectorAll("#personalSec input");
+
+    Notice the lowercase ll in All.
+    2. Your event listener loop
+
+    You currently have:
+    javascript
+
+    document.querySelectorAll("#personalSec input").forEach(input => 
+    {
+        input.addEventListener("input", savedPersonalInfo);
+    });
+
+    This is perfectly valid!
+
+    However, you've already created personalInputs, so you can reuse it:
+    javascript
+
+    personalInputs.forEach(input => 
+    {
+        input.addEventListener("input", savedPersonalInfo);
+    });
+
+    This avoids selecting all the inputs twice.
+    3. Your save function
+
+    Your function is also correct:
+    javascript
+
+    function savedPersonalInfo() {
+        let personalInfo = {};
+
+        personalInputs.forEach(input => {
+            personalInfo[input.id] = input.value;
+        });
+
+        let savedPersonalInfo = JSON.stringify(personalInfo);
+        localStorage.setItem("personalInfo", savedPersonalInfo);
+    }
+
+    One small suggestion: rename the variable savedPersonalInfo inside the function to personalInfoJSON.
+
+    This avoids having a variable with the same name as your function.
+    Your corrected code
+    javascript
+
+
+    const personalInputs = document.querySelectorAll("#personalSec input");
+
+    // Attach an event listener to every input
+    personalInputs.forEach(input => 
+    {
+        input.addEventListener("input", savedPersonalInfo);
+    });
+
+
+    // Save all personal information
+    function savedPersonalInfo() {
+
+        let personalInfo = {};
+
+        // Loop through all inputs and collect their values
+        personalInputs.forEach(input => {
+
+            personalInfo[input.id] = input.value;
+
+        });
+
+        // Convert the object into a JSON string
+        let personalInfoJSON = JSON.stringify(personalInfo);
+
+        // Save it to localStorage
+        localStorage.setItem("personalInfo", personalInfoJSON);
+    }
+
+    One important thing to remember
+
+    Your code currently assumes that every input has a unique ID.
+
+    For example:
+
+    <input id="firstName">
+    <input id="lastName">
+    <input id="age">
+
+    If two inputs have the same ID, one will overwrite the other's value in your object.
+    Ready for the next step
+
+    Your saving functionality is now structured correctly.
+
+    I'd suggest we tackle loading the saved information next, using JSON.parse() and another forEach() loop.
+
+    Great! Now let's build the reverse process: loading the saved information back into your textboxes when the page opens.
+
+    We've already saved the information using JSON.stringify(). Now we'll retrieve it and use JSON.parse() to turn it back into a JavaScript object.
+    Step 5 — Retrieve the saved information
+
+    Create a new function:
+    javascript
+
+    function loadPersonalInfo() {
+
+        let personalInfo = localStorage.getItem("personalInfo");
+
+    }
+
+    getItem() retrieves the data stored under the key "personalInfo".
+
+    Remember, localStorage stores strings, so at this point personalInfo is a JSON string, not an object.
+    Step 6 — Convert it back into an object
+
+    Add:
+    javascript
+
+    personalInfo = JSON.parse(personalInfo);
+
+    This converts the JSON string back into a JavaScript object.
+
+    For example:
+    javascript
+
+    // Before JSON.parse()
+    '{"firstName":"John","lastName":"Smith"}'
+
+    // After JSON.parse()
+    {
+        firstName: "John",
+        lastName: "Smith"
+    }
+
+    However, there's one potential problem.
+
+    If nothing has been saved yet, getItem() returns null.
+
+    So let's account for that:
+    javascript
+
+    function loadPersonalInfo() {
+
+        let personalInfo = JSON.parse(localStorage.getItem("personalInfo")) || {};
+
+    }
+
+    The || {} means:
+
+    "If the retrieved information is null, use an empty object instead."
+    Step 7 — Loop through the inputs
+
+    Now we need to put the saved information back into the correct textboxes.
+
+    Add:
+    javascript
+
+    personalInputs.forEach(input => {
+
+        input.value = personalInfo[input.id] || "";
+
+    });
+
+    Let's break down the important part:
+    javascript
+
+    personalInfo[input.id]
+
+    Remember when we saved the information using:
+    javascript
+
+    personalInfo[input.id] = input.value;
+
+    We used the input's ID as the property name.
+
+    Now we're doing the reverse:
+
+        Find the property matching the input's ID.
+
+        Retrieve its saved value.
+
+        Put that value into the input.
+
+    The || "" ensures that if no saved value exists, the textbox remains empty.
+    Step 8 — Complete loading function
+
+    Your function should now look like this:
+    javascript
+
+    function loadPersonalInfo() {
+
+        // Retrieve saved information and convert JSON into an object
+        let personalInfo = JSON.parse(localStorage.getItem("personalInfo")) || {};
+
+        // Loop through all personal information inputs
+        personalInputs.forEach(input => {
+
+            // Restore the saved value into the matching input
+            input.value = personalInfo[input.id] || "";
+
+        });
+
+    }
+
+    Step 9 — Run the function when the page loads
+
+    You need to call loadPersonalInfo() after the HTML inputs exist.
+
+    If you're using your existing:
+    javascript
+
+    window.onload = createSkills;
+
+    You can change it to:
+    javascript
+
+    window.onload = function() {
+
+        createSkills();
+        loadPersonalInfo();
+
+    };
+
+    Alternatively, if your JavaScript runs after the HTML has loaded, you can call it directly.
+    Let's test your understanding
+
+    Before we move on, I want you to think about this:
+    javascript
+
+    input.value = personalInfo[input.id] || "";
+
+    Why do you think we're using input.id inside the square brackets rather than using dot notation like this?
+    javascript
+
+    personalInfo.input.id
+
+    Try explaining what you think is happening. This is a useful JavaScript concept called dynamic property access.
+
+    what is dynamic property access
+
+    Dynamic property access is a way of accessing an object's properties using a variable rather than writing the property name directly.
+
+    Let's use your character sheet as an example.
+    1. Normal property access (dot notation)
+
+    Imagine we have this object:
+    javascript
+
+    let personalInfo = {
+        firstName: "John",
+        lastName: "Smith",
+        age: "25"
+    };
+
+    If we want to retrieve the first name, we can write:
+    javascript
+
+    console.log(personalInfo.firstName);
+
+    This is called dot notation.
+
+    We're explicitly telling JavaScript which property we want: firstName.
+    2. Dynamic property access (bracket notation)
+
+    We can achieve the same thing using square brackets:
+    javascript
+
+    console.log(personalInfo["firstName"]);
+
+    This gives us the same result: "John".
+
+    But here's where it gets interesting.
+
+    We can put a variable inside the square brackets:
+    javascript
+
+    let property = "firstName";
+
+    console.log(personalInfo[property]);
+
+    JavaScript evaluates the variable first.
+
+    So effectively, it reads:
+    javascript
+
+    personalInfo["firstName"];
+
+    This is dynamic property access.
+    3. Why this is useful for your character sheet
+
+    Remember your code:
+    javascript
+
+    personalInputs.forEach(input => {
+
+        personalInfo[input.id] = input.value;
+
+    });
+
+    Let's imagine you have these HTML inputs:
+
+    <input type="text" id="firstName">
+    <input type="text" id="lastName">
+    <input type="text" id="occupation">
+
+    Your forEach() loop goes through each input.
+
+    Each time it runs, input.id retrieves the ID of the current input.
+
+    How the loop works
+    Iteration 1
+
+    input.id = "firstName"
+
+    personalInfo[input.id] = input.value
+
+    Becomes:
+
+    personalInfo["firstName"] = "John"
+    Iteration 2
+
+    input.id = "lastName"
+
+    personalInfo[input.id] = input.value
+
+    Becomes:
+
+    personalInfo["lastName"] = "Smith"
+    Iteration 3
+
+    input.id = "occupation"
+
+    personalInfo[input.id] = input.value
+
+    Becomes:
+
+    personalInfo["occupation"] = "Detective"
+
+    Final object
+    javascript
+
+    {
+        firstName: "John",
+        lastName: "Smith",
+        occupation: "Detective"
+    }
+
+    The beauty of this is that you don't need to manually write:
+    javascript
+
+    personalInfo.firstName = ...;
+    personalInfo.lastName = ...;
+    personalInfo.occupation = ...;
+
+    JavaScript works out which property to access based on the current input's ID.
+    4. Why doesn't dot notation work here?
+
+    Consider:
+    javascript
+
+    personalInfo.input.id
+
+    JavaScript interprets this as:
+
+        Find the input property inside personalInfo.
+
+        Find the id property inside that input property.
+
+    But your object doesn't have an input property.
+
+    You want JavaScript to use the value of input.id as the property name.
+
+    That's why you use:
+    javascript
+
+    personalInfo[input.id]
+
+    5. Quick knowledge check
+
+    Let's see if you've understood the difference.
+
+    Suppose we have:
+    javascript
+
+    let character = {
+        name: "Arthur",
+        age: 32
+    };
+
+    let property = "age";
+
+    What will this return?
+    javascript
+
+    console.log(character[property]);
+
+    Arthur
+    32
+    "age"
+    An error
+
+     Correct!
+
+    property contains the string "age", so JavaScript accesses character.age, which returns 32.
+
+    This concept is particularly useful in your character sheet because it allows you to add dozens of inputs without having to write individual save and load instructions for each one.
+
+    can i do this const personalInputs = document.querySelectorAll("#personalSec input")+document.querySelector("#stuID");
+    stuID isn't in #personalSec
+
+    Not quite. The + operator won't combine two querySelectorAll() results into one collection. It will try to convert them into strings and concatenate them.
+
+    You have a couple of options.
+    Option 1 — Use the spread operator (recommended)
+    javascript
+
+    const personalInputs = [
+        ...document.querySelectorAll("#personalSec input"),
+        document.querySelector("#stuID")
+    ];
+
+    Here's what's happening:
+
+        ... is the spread operator.
+
+        It takes all the elements from the NodeList returned by querySelectorAll() and places them into an array.
+
+        We then add #stuID as another element in that array.
+
+    Now personalInputs is a normal JavaScript array, so you can use forEach() on it.
+    javascript
+
+    personalInputs.forEach(input => {
+        input.addEventListener("input", savedPersonalInfo);
+    });
+
+    Your existing save function will also work:
+    javascript
+
+    personalInputs.forEach(input => {
+        personalInfo[input.id] = input.value;
+    });
+
+    Option 2 — Use a CSS selector
+
+    If you want to select multiple elements using querySelectorAll(), you can use a comma:
+    javascript
+
+    const personalInputs = document.querySelectorAll("#personalSec input, #stuID");
+
+    This selects:
+
+        All inputs inside #personalSec.
+
+        The element with ID stuID, wherever it is on the page.
+
+    This is probably the simplest solution for your situation.
+
+    My recommendation: Use Option 2. You already understand querySelectorAll(), and it lets CSS handle the selection without needing to combine collections manually.
+
+    One small precaution: make sure #stuID actually exists before trying to attach an event listener to it.
+
+ChatGPT is AI and can make mistakes.
+Chat with ChatGPT

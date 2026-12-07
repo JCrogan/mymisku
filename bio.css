@@ -1,0 +1,78 @@
+.bio{
+
+    width:100%;
+    color: var(--red);
+    display:flex;
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: -1px;
+}
+
+
+
+.bio input[type="text"]{
+    appearance: none;
+    background-color: transparent;
+    border: none;
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+  
+}
+.stuInfoContainer{
+    display: flex;
+    flex-direction: column;
+    
+}
+.bioRow{
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    flex:1;
+    margin-top: -1px;
+    border-top:solid 1.5px var(--red);
+    border-bottom:solid 1.5px var(--red);
+
+}
+h4{
+    font-family: "Tw Cen MT", "Century Gothic", Arial, sans-serif;
+   color: var(--red);
+    text-transform: uppercase;
+}
+.stuNameComponent {
+    margin:0;
+    display: flex;
+    flex-direction: column;
+    height:max-content;
+}
+
+.stuNameComponent input{ padding-bottom: 0px; line-height:1; height: 12px; width: 100%;}
+#lastName input, #firstName input, #middleName input{text-align: left; flex: 1 1 0; min-width: 0;}
+#lastName, #firstName, #middleName{flex: 1 1 0;}
+#lastName::before, #firstName::before, #middleName::before{text-align: center; margin-left:0;}
+.stuNameComponent::before{
+    font-weight: bold; 
+    font-size: 8pt;
+    margin: -5px 0 0 4px; 
+    content: attr(data-label);
+    padding-bottom:2px;
+}
+
+.bioRow:nth-child(1) 
+.stuNameComponent:nth-child(5),
+.stuNameComponent:nth-child(6),
+.stuNameComponent:nth-child(7) 
+{
+    margin: -1px -1px -1px 0;
+    border:solid 1.5px var(--red);
+    text-align: center;
+
+}
+#sex input, #age input{
+    width: 30px;
+    text-align: center;
+}
+#dob > input{
+    width:100px;
+    text-align: center;
+}.stuNameComponent:nth-child(1) {margin-left: 4px;}

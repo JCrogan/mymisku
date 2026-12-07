@@ -1,0 +1,355 @@
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+:root{
+    --background: #f4f0e3;
+    --red: #b41515;
+    --text: #363936;
+    --subtext: #55564f;
+    --red2: #7A2929;
+    --Paper: #F2EFE5;
+    --Ink: #1D2428;
+    --Secondaryink: #596066;
+    --Rule: #4B4D4A;
+    --Institutionalblue: #263B4A;
+
+}
+html, body{
+    min-height:100%;
+    min-width: 100%;
+    font-family:'Courier New',monospace;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #2a2a2e;
+    min-height: 100vh;
+    padding: 15px; 
+}
+
+.tilingPaper  {
+  background-image: url("./continousFormPaper.png");
+  background-size: 100%;
+  filter:drop-shadow(1px 1px 4px #111) brightness(95%) sepia(20%);
+
+  line-height: 16pt;
+  color: #000000;
+  --link-decoration: none;
+  --link-color: rgb(0, 0, 0);
+  --link-color-hover: rgb(184, 184, 184);
+}
+
+main{ 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-height:100vh;
+    width: 100vw;
+    max-width: 8.3in;
+    padding: 0 34px 0 30px;
+}
+
+article{
+    height: 100%;
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    flex:1 1 0;
+}
+
+
+ .recordHeader{
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    color: var(--text);
+    flex: 1 1 0;
+    font-family: "Tw Cen MT", "Century Gothic", Arial, sans-serif;    margin: 0;
+    font-size: 8pt;
+    line-height: 1;
+    padding-left:1px;
+    font-weight: bold;
+    color:var(--Institutionalblue);
+}                      
+
+.headerText{
+    text-align: left;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+img{
+    height: .8in;
+    padding:5px 5px 5px 5px;
+    filter: grayscale(100%) contrast(250%);
+}
+
+.headerText p:nth-child(1) {font-size: 15pt;}
+.headerText p:nth-child(2) {font-size: 10pt;}
+.headerText p:nth-child(3) {font-size: 10pt;}
+.headerText p:nth-child(4) { margin-top: 5px;}
+.headerText p:nth-child(4),
+.headerText p:nth-child(5) {    
+font-weight:bold; color: var(--red); font-size: 9pt;}
+
+
+
+.bio{
+
+    width:100%;
+    color: var(--red);
+    display:flex;
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: -1px;
+}
+.bio img {
+    height: 100%;
+    width:140px;
+    object-fit: contain;
+    border:solid 1.5px var(--red);
+    margin: -1px 0 5px 0;
+}
+
+.bio p{
+    font-weight: bold;
+}
+.bio input[type="text"]{
+    appearance: none;
+    background-color: transparent;
+    border: none;
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+  
+}
+.stuInfoContainer{
+    display: flex;
+    flex-direction: column;
+    
+}
+.bioRow{
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+    flex:1;
+    margin-top: -1px;
+    border-top:solid 1.5px var(--red);
+    border-bottom:solid 1.5px var(--red);
+
+}
+h4{
+    font-family: "Tw Cen MT", "Century Gothic", Arial, sans-serif;
+    padding-right:30px;
+    color: var(--red);
+    text-transform: uppercase;
+}
+.stuNameComponent {
+    margin:0;
+    display: flex;
+    flex-direction: column;
+    height:max-content;
+}
+
+.stuNameComponent input{ padding-bottom: 0px; line-height:1; height: 12px; width: 100%;}
+#lastName input, #firstName input, #middleName input{text-align: left; flex: 1 1 0; min-width: 0;}
+#lastName, #firstName, #middleName{flex: 1 1 0;}
+#lastName::before, #firstName::before, #middleName::before{text-align: center; margin-left:0;}
+.stuNameComponent::before{
+    font-weight: bold; 
+    font-size: 8pt;
+    margin: -5px 0 0 4px; 
+    content: attr(data-label);
+    padding-bottom:2px;
+}
+
+.bioRow:nth-child(1) 
+.stuNameComponent:nth-child(5),
+.stuNameComponent:nth-child(6),
+.stuNameComponent:nth-child(7) 
+{
+    margin: -1px -1px -1px 0;
+    border:solid 1.5px var(--red);
+    text-align: center;
+
+}
+#sex input, #age input{
+    width: 30px;
+    text-align: center;
+}
+#dob > input{
+    width:100px;
+    text-align: center;
+}.stuNameComponent:nth-child(1) {margin-left: 4px;}
+
+.characteristics {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    margin-top: -1px;
+}
+
+#characteristicsHeader p{
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 8pt;
+    color: var(--red);
+    line-height: 1.25;
+    width:min-content;
+}
+#characteristicsHeader{
+    font-stretch: condensed;
+    font-width: condensed;
+    margin: 4px 0 0 4px;
+    border-right:solid 1.5px var(--red);
+    width: 130px;
+    height: 100%;
+}
+.characteristics .skillValsTable {
+    margin:0 0 0 -1px; 
+    flex: 1 1 0;
+    font-family: 'Courier New', Courier, monospace;
+    border-left:solid 1.5px var(--red);
+
+
+}
+.characteristics .skillValsTable h4{ 
+    padding: 5px;   
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 9pt;
+}
+
+
+.skillContainer{
+    display:grid;
+    grid-template-columns: auto auto auto;
+    width:100%;
+    padding: 10px 0 15px 0;
+    justify-content: center;
+    gap: 4px 10px;
+}
+
+
+.skill{
+    display: grid;
+    grid-template-columns: auto 100px auto  ;
+    width:100%;
+    font-size: 7pt;
+    word-spacing:-3px;
+    font-weight: bold;
+    align-items: center;
+    color: var(--text);
+}
+.skill > input[type="checkbox"]{
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid black;
+    position: relative;
+    cursor: pointer;
+    margin-right:5px;
+}
+.skill > [type="checkbox"]:hover{
+    border:var(--red) 2px solid;
+}
+.skill > input[type="checkbox"]:checked::after {
+    content: "✓";
+    position: absolute;
+    color: var(--red);
+    font-size: 20px;
+    font-weight: bold;
+    left: 0px;
+    top: -10px;
+}
+
+.skillValsTable{  
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-left: 15px;
+}
+section.skillContainer .skillValsTable { max-width: 25px;}
+
+.skillValsTable th{
+    font-size: 5px;
+    font-weight: bold;
+}
+
+.skillValsTable td{
+    border: solid 1px #000; 
+}
+.skillValsTable input{
+    all: unset;
+    font-size: 12px;
+    max-width:25px;
+    height:18px;
+    width:fit-content;
+    text-align: center;
+    text-justify: center;
+    font-weight: bold;
+    color:var(--text);
+}
+.skillNameContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 18px;
+}
+
+.skillName {
+    min-width: max-content;
+    height: 18px;
+}
+
+.skillName input {
+    all: unset;
+    box-sizing: border-box;
+    width: 70px;
+    height: 18px;
+    text-align: center;
+    font-weight: 900;
+    color: var(--text);
+    border-bottom: 1px solid var(--text);
+ line-height: 14px;
+ font-size: 9px;
+ font-weight: bold;
+    transform: translateY(-2px);}
+
+.skillNamePlaceholder {
+    font-size: 8px;
+    line-height: 15px;
+    font-weight: normal;
+    font-style: italic;
+    color: var(--subtext);
+    white-space: nowrap;
+}
+.skillNameSubName {
+ 
+
+    font-size: 8px;
+    line-height: 8px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.skillBase{color:black; opacity: 70%;}
+tr.skillVals > td input::placeholder{color: transparent;}
+
+
+section.skillContainer  tr.skillVals > td:first-child {
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+
+section.skillContainer  tr.skillVals > td:last-child {
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+}
+

@@ -1,0 +1,364 @@
+
+Log in
+
+    image.png
+
+    I'm making a character sheet that is styled like a 1950s college student record what language could i use for this
+
+    For a 1950s college student record, I'd lean into formal, institutional, slightly bureaucratic language. Think university registrar's office, academic records, student conduct files, and old-fashioned administrative paperwork.
+
+    The wording in your reference image is a great starting point. It feels official, impersonal, and a little clinical.
+
+    Here are some terms you could use:
+    1. Student information
+
+    Modern wording
+    	
+
+    1950s-style wording
+
+    Character name
+    	
+
+    Student Name
+
+    Age
+    	
+
+    Age at Registration
+
+    Birthday
+    	
+
+    Date of Birth
+
+    Gender
+    	
+
+    Sex
+
+    Hometown
+    	
+
+    Place of Origin
+
+    Nationality
+    	
+
+    Nationality
+
+    Occupation
+    	
+
+    Present Occupation
+
+    Major
+    	
+
+    Course of Study
+
+    Year
+    	
+
+    Academic Standing
+
+    School
+    	
+
+    Institution of Enrollment
+
+    Student ID
+    	
+
+    Registration Number
+
+    Room number
+    	
+
+    Dormitory Assignment
+    2. Academic record
+
+        Scholastic Standing
+
+        Academic Classification
+
+        Course Enrollment
+
+        Subjects of Study
+
+        Attendance Record
+
+        Examination Results
+
+        Faculty Remarks
+
+        Academic Probation
+
+        Extracurricular Activities
+
+        Date of Matriculation
+
+        Graduation Eligibility
+
+        Disciplinary Record
+    3. Personality and character assessment
+
+    This is where you can really lean into the old-fashioned record-keeping aesthetic.
+
+        General Character Assessment
+
+        Personal Disposition
+
+        Observed Temperament
+
+        Social Conduct
+
+        Faculty Evaluation
+
+        Notable Habits
+
+        Demonstrated Aptitudes
+
+        Behavioral Observations
+
+        Known Associations
+
+        Personal Reputation
+
+        Remarks Concerning Conduct
+
+        General Disposition
+    4. Administrative-style categories
+
+    Inspired by the checkbox layout in your reference:
+
+        OCCASION FOR REPORT
+
+        PURPOSE OF EVALUATION
+
+        STUDENT CLASSIFICATION
+
+        STATUS OF ENROLLMENT
+
+        RECORDS DEPARTMENT
+
+        FACULTY RECOMMENDATION
+
+        DISCIPLINARY ACTION
+
+        SPECIAL CONSIDERATIONS
+
+    You could have checkboxes like:
+
+        REGULAR ENROLLMENT
+
+        ACADEMIC PROBATION
+
+        FACULTY REFERRAL
+
+        SPECIAL REVIEW
+
+        TRANSFER STUDENT
+
+        LEAVE OF ABSENCE
+    5. More atmospheric details
+
+    For making the sheet feel like an actual archival document:
+
+        CONFIDENTIAL STUDENT RECORD
+
+        OFFICE OF THE REGISTRAR
+
+        PERSONNEL & STUDENT AFFAIRS
+
+        FOR ADMINISTRATIVE USE ONLY
+
+        OFFICIAL REMARKS
+
+        SUPPLEMENTARY INFORMATION
+
+        RECORD OF PERSONAL HISTORY
+
+        AUTHORIZED FACULTY SIGNATURE
+
+        DATE OF LAST REVISION
+
+        FILE NUMBER
+    6. Suggested character sheet layout
+
+    Here's how I'd organize the actual document:
+    STUDENT RECORD
+
+    OFFICE OF THE REGISTRAR · ESTABLISHED 19—
+    PERSONAL & ACADEMIC INFORMATION
+
+    I. PERSONAL PARTICULARS
+
+        NAME:
+
+        DATE OF BIRTH:
+
+        PLACE OF ORIGIN:
+
+        DORMITORY ASSIGNMENT:
+
+        REGISTRATION NUMBER:
+
+    II. ACADEMIC CLASSIFICATION
+
+        COURSE OF STUDY:
+
+        YEAR OF ENROLLMENT:
+
+        SCHOLASTIC STANDING:
+
+        EXTRACURRICULAR AFFILIATIONS:
+
+    III. CHARACTER & CONDUCT
+
+        GENERAL DISPOSITION:
+
+        SOCIAL CONDUCT:
+
+        NOTABLE HABITS:
+
+        FACULTY OBSERVATIONS:
+
+    IV. ADMINISTRATIVE REMARKS
+
+    OCCASION FOR REPORT
+        ROUTINE REVIEW
+        FACULTY REFERRAL
+        DISCIPLINARY REVIEW
+        SPECIAL CIRCUMSTANCES
+
+    AUTHORIZED SIGNATURE: __________
+
+    DATE: __________
+
+    CONFIDENTIAL — FOR OFFICIAL USE ONLY
+    7. A few vocabulary choices that really sell the era
+
+    I'd particularly recommend these phrases:
+
+        Particulars instead of details.
+
+        Disposition instead of personality.
+
+        Scholastic instead of academic.
+
+        Conduct instead of behavior.
+
+        Particulars of Enrollment instead of student information.
+
+        Remarks instead of notes.
+
+        Standing instead of status.
+
+        Correspondence instead of communications.
+
+        Matriculation instead of admission.
+
+    My biggest suggestion: Use a mixture of straightforward administrative terminology and slightly antiquated academic vocabulary. That will make it feel like a genuine 1950s university document rather than a modern character profile with a vintage filter.
+
+    specefically for the checkboxes
+
+    For the checkboxes specifically, I'd use short, formal administrative phrases like the ones in your reference image. They should sound like reasons for filing, student classifications, or official report categories.
+    OCCASION FOR REPORT
+
+        ROUTINE STUDENT REVIEW
+
+        FACULTY REFERRAL
+
+        DISCIPLINARY ACTION
+
+        SPECIAL CIRCUMSTANCES
+
+        ACADEMIC EVALUATION
+
+        PERSONAL CONDUCT REVIEW
+
+        PARENTAL CORRESPONDENCE
+
+        CHANGE OF STATUS
+    STUDENT CLASSIFICATION
+
+        FRESHMAN
+
+        SOPHOMORE
+
+        JUNIOR
+
+        SENIOR
+
+        TRANSFER STUDENT
+
+        RESIDENT STUDENT
+
+        COMMUTING STUDENT
+
+        SPECIAL ENROLLMENT
+    SCHOLASTIC STANDING
+
+        GOOD STANDING
+
+        ACADEMIC PROBATION
+
+        HONOR ROLL
+
+        BELOW REQUIREMENTS
+
+        INCOMPLETE RECORD
+
+        GRADUATION CANDIDATE
+    CONDUCT & DISPOSITION
+
+        SATISFACTORY CONDUCT
+
+        REQUIRES SUPERVISION
+
+        FACULTY RECOMMENDATION
+
+        FORMAL WARNING ISSUED
+
+        NO KNOWN INFRACTIONS
+
+        UNDER REVIEW
+    GENERAL STATUS
+
+        ACTIVE
+
+        INACTIVE
+
+        SUSPENDED
+
+        WITHDRAWN
+
+        ON LEAVE
+
+        GRADUATED
+    My favorite for your particular aesthetic
+
+    I'd use a heading like OCCASION FOR REPORT and have the options:
+    OCCASION FOR REPORT
+
+    ROUTINE REVIEW
+
+    FACULTY REFERRAL
+
+    ACADEMIC PROBATION
+
+    DISCIPLINARY ACTION
+
+    SPECIAL EVALUATION
+
+    CHANGE OF STATUS
+
+    PERSONAL CONDUCT
+
+    CONFIDENTIAL REPORT
+
+    I'd keep each checkbox label in uppercase, use two-line labels where necessary, and avoid overly modern wording. That will give it the feel of an authentic mid-century institutional form.
+
+ChatGPT is AI and can make mistakes.
+Chat with ChatGPT

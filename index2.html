@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles2.css">
+        <title>Project Miskatonic</title>
+    </head>
+    <body> 
+        <main class="tilingPaper">
+            <article>
+                <header class="recordHeader">
+                    <div class="headerText">
+                        <p>Miskatonic University</p> 
+                        <p>Office of the Registrar</p>
+                        <p>Student Record</p>
+                        <p>PLEASE TYPE THIS FORM</p>
+                        <p>If no typewriter is available use ink but be sure all copies are legible.</p>
+                    </div>
+<!--                    <p class="skillName">Student No. <input type="text" value=""></p>
+                        <p class="skillName">Academic Year <strong>19</strong><input type="text" value="55"></p>
+                        <p>Record (REV. 6-42)</p> -->
+<!--                   <p class="headerDate">Official Academic Record · 1955</p> -->
+                </header>
+                
+                <hr style=" border:var(--red) .8px solid; margin: 3px 0 3px 0;">
+
+                <div class="bio">
+                    <div class="stuInfoContainer">
+                        <div class="bioRow">
+                            <h4>1. NAME</h4>
+                            <p class="stuNameComponent" data-label="(last)" id="lastName"><input type="text"></p>  
+                            <p class="stuNameComponent" data-label="(first)" id="firstName"><input type="text"></p>  
+                            <p class="stuNameComponent" data-label="(middle)" id="middleName"><input type="text"></p>
+                            <p class="stuNameComponent" data-label="SEX" id="sex"><input type="text"></p> 
+                            <p class="stuNameComponent" data-label="AGE" id="age"><input type="text"></p> 
+                            <p class="stuNameComponent" data-label="D.O.B." id="dob"><input type="text"></p> 
+                        </div>
+                        <div class="bioRow">
+                            <p class="stuNameComponent" data-label="PLACE OF BIRTH" ><input type="text"></p>  
+                            <p class="stuNameComponent" data-label="RESIDENCE" ><input type="text"></p>  
+                            <p class="stuNameComponent" data-label="AREA OF STUDY" ><input type="text"></p>  
+                            <p class="stuNameComponent" data-label="ARCHETYPE" ><input type="text"></p>  
+                        </div>
+
+                        <div class="bioRow">
+
+                <section class="characteristics">
+                    <div id="characteristicsHeader">
+                        <h4 style="text-wrap: nowrap;">2. Characteristics</h4>
+                        <p>To the best of your ability assign
+                            values to the Listed characteristics.
+                         </p>
+                    </div> 
+    
+                    <table class="skillValsTable">
+                        <tr class="skillVals">
+                            <td><h4>Strength</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>
+                        <tr class="skillVals">
+                            <td><h4>Constitution</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>
+                        <tr class="skillVals">
+                            <td><h4>Dexterity</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr> 
+                        <tr class="skillVals">
+                            <td><h4>Intelligence</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>                                                                                                           
+                    </table>
+                    <table class="skillValsTable">
+                        <tr class="skillVals">
+                            <td><h4>Size</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>   
+                        <tr class="skillVals">
+                            <td><h4>Power</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>                            
+                        <tr class="skillVals">
+                            <td><h4>Apperance</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr> 
+                        <tr class="skillVals">
+                            <td><h4>Education</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>                            
+                    </table>
+                </section>
+               </div>
+
+       
+                <section id="skillContainerWrapper">
+                    <h4 style="margin-left:4px; font-stretch: condensed;">3. Skill Index</h4>
+                    <section class="skillContainer"></section>
+                </section>
+            </article>
+            <footer>s</footer>
+        </main>
+      <script src="scripts.js"></script>
+    </body>
+</html>
