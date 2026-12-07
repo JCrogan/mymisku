@@ -226,7 +226,7 @@ function createSkills(){
 };
 
 // get all the inputs in the personalSec
-const personalInputs = document.querySelectorAll("#personalSec input");
+const personalInputs = document.querySelectorAll("#personalSec input, #stuID");
 
 // add an event listener so they update when typing
 personalInputs.forEach(input => 
@@ -245,7 +245,6 @@ function savedPersonalInfo() {
 
     let savedPersonalInfo = JSON.stringify(personalInfo);
     localStorage.setItem("personalInfo", savedPersonalInfo);
-
 }
 
 function loadPersonalInfo()
@@ -256,4 +255,5 @@ function loadPersonalInfo()
     personalInputs.forEach(input => {
         input.value = personalInfo[input.id] || "";
     });
+
 }

@@ -33,8 +33,9 @@
                 </button>
             </nav>
         </header>
-        
+
         <main class="tilingPaper">
+           <div id="headerWrapper">
             <div class="recordHeader">
                 <div class="headerText">
                     <p>Miskatonic University</p> 
@@ -42,7 +43,9 @@
                     <p>PLEASE TYPE THIS FORM</p>
                     <p>If no typewriter is available use ink BUT be sure ALL copies are legible.</p>
                 </div>
+                <p id="studentIDNum">StudentID:<input type="text"id="stuID"></p>
             </div>
+        </div>
             <!-- student id dropdown -->
             <hr>
             
@@ -54,56 +57,66 @@
                 </div>
                 <div class="col">
                     <p class="stuNameComponent" id="lastName">(lastname)</p>
-                    <input type="text" id="input_lastname">
+                    <input type="text" id="lastname">
                 </div>
                 <div class="col">
                     <p class="stuNameComponent" id="firstName">(first)</p>
-                    <input type="text" id="input_firstname">  
+                    <input type="text" id="firstname">  
                 </div>
                 <div class="col">
                     <p class="stuNameComponent"id="middleName">(middle)</p>
-                    <input type="text"id="input_middlename">
+                    <input type="text"id="middlename">
                 </div>
                 <div class="col">
                     <p class="stuNameComponent" id="sex">SEX</p>
-                    <input type="text"id="input_sex">
+                    <input type="text"id="sex">
                 </div>
                 <div class="col">
                     <p class="stuNameComponent" id="age">AGE</p>
-                    <input type="text"id="input_age"> 
+                    <input type="text"id="age"> 
                 </div>
                 <div class="col">
                     <p class="stuNameComponent" id="dob">D.O.B.</p>
-                    <input type="text"id="input_dob">
+                    <input type="text"id="dob">
                 </div>
                 <div class="col">
                     <p class="stuNameComponent">PLACE OF BIRTH</p>
-                    <input type="text"id="input_birth">
+                    <input type="text"id="birth">
                 </div>
                 <div class="col">
                     <p class="stuNameComponent" >RESIDENCE</p>
-                    <input type="text"id="input_residence">
+                    <input type="text"id="residence">
                 </div>
                 <div class="col">
                     <p class="stuNameComponent">RACE / NATIONALITY</p>
-                    <input type="text"id="input_race">
+                    <input type="text"id="race">
                 </div> 
                 <div class="col">
                     <p class="stuNameComponent">AREA OF STUDY</p>
-                    <input type="text"id="input_study">
+                    <input type="text"id="study">
                 </div>
                 <div class="col">
                     <p class="stuNameComponent">ARCHETYPE</p>
-                    <input type="text"id="input_archetype">
-                </div>            
+                    <input type="text"id="archetype">
+                </div>  
+         
             </div>
 
             </section>
 
-             <section class="section">
+             <section class="section" id="charSection">
                 <div class="grid">
-                    <div class="col"><p class="sectionTitle">2. Characteristics</p></div>
+                    <div class="col">
+                        <p class="sectionTitle">2. CHARCTERISTICS</p>
+                        <p>To the best of your ability assign <br>values to the <br>eight listed <br>characteristics.</p>
+                    </div>
+                    <div class="col">
+                        <p class="stuNameComponent">ARCHETYPE</p>
+                        <input type="text"id="archetype">
+                    </div> 
                 </div>
+
+
             </section>
 
              <section class="section">

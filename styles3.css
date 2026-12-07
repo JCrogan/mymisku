@@ -51,10 +51,15 @@ header{
     display: flex;
 }
 
- .recordHeader{
+#headerWrapper{
+    display: block;
+    width: 100%;
+}
+.recordHeader{
     display: flex;
     flex-direction: row;
-    text-align: left;
+    justify-content: space-between;
+    align-items: flex-start;
     color: var(--text);
     width:100%;
     font-size: 8pt;
@@ -70,6 +75,28 @@ header{
 .headerText p:nth-child(3) { margin-top: 2px; font-size: 10pt; font-weight: bold; letter-spacing: .5px; font-family:'Courier New', Courier, monospace;}
 .headerText p:nth-child(4) {word-spacing: -1px; margin-top: 0px; font-weight: bold;  font-family: 'Courier New', Courier, monospace;}
 
+#studentIDNum{
+    align-self: flex-start;
+    color: var(--red);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    font-size: 7pt;
+    font-weight: bold;
+    font-family: 'Courier New', Courier, monospace;
+    
+}
+#studentIDNum input{
+    all: unset;
+    font-size: 8pt;
+    color: black;
+    height:12px;
+    width: 60px;
+    padding: 0 5px;
+    border-bottom: 1px black solid;
+
+
+}
 
 main { 
     display: flex;
@@ -90,11 +117,8 @@ hr{
     border-top: 1.5px solid var(--red);
 }
 .section{
-    border-top: solid 1.5px var(--red);
     border-bottom: solid 1.5px var(--red);
-
     width:100%;
-    margin:5px;
 }
 
 
