@@ -198,5 +198,11 @@ footer p {
         min-height: 11in;
     }
 }
+@media (width <= 402px) {
+    .recordHeader {
+        display: none;
+    }
+
+}
 
 

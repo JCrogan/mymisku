@@ -1,64 +1,8 @@
-/*
-Source - https://stackoverflow.com/a/47614341
-Posted by Michael Benjamin, modified by community. See post 'Timeline' for change history
-Retrieved 2026-12-06, License - CC BY-SA 3.0
-*/
-.sectionTitle{
-    color: var(--red);
-    font-size: 13pt !important;
-    font-family: "Tw Cen MT", "Arial Narrow", Arial, sans-serif;
-    width:100%;
-}
 .grid {
   display: grid;
-  grid-template-columns: repeat(26, 1fr); /* 12 colums, */
+  grid-template-columns: repeat(26, 1fr); /* 26 colums, */
   grid-auto-rows: max-content;                   /* height of each row */
   grid-gap: 0px;                         /* gap btwn rows and cols */
-}
-
- /* 1. NAME  */
-.col:first-child{
-    grid-column: span 4;
-    text-wrap: nowrap;
-}
-
-/* FULL NAME */
-.col:nth-child(n + 2):nth-child(-n + 4) {
-     /*
-         n = sequence starting at 0  
-        -n + 4 = count backwards starting form 4
-        +2 = start at 2
-        E.g., get every child from 3 to 0 
-    */              
-  grid-column: span 6; /* each col takes the space of 6 columns */
-}
-/* Align Full Name Titles to center */
-.col:nth-child(n + 2):nth-child(-n + 4) p{
-    text-align: center;
-
-    }
-
-.col:nth-child(n + 8):nth-child(-n + 13) {
-  grid-row-start: 2;
-  grid-column: span 5;
-  border-right: solid 1.5px var(--red);
-}
-.col:nth-child(7) {
-
-  grid-column: span 2 !important;
-    border-right: none !important;
-}
-
-.col:nth-child(11) {
-    grid-row-start: 2;
-    grid-column: span 6 !important;
-    border-right: none !important;
-
-}
-.col:last-child{
-    border-left: solid 1.5px var(--red) !important;
-    border-right: none !important;
-
 }
 .col {
     display: flex;
@@ -74,11 +18,14 @@ Retrieved 2026-12-06, License - CC BY-SA 3.0
     margin: 2px;
     line-height: 1
 }
-.col:nth-child(-n + 7) {
-        border-bottom:var(--red)  1.5px solid;
-
+.sectionTitle{
+    color: var(--red);
+    font-size: 13pt !important;
+    font-family: "Tw Cen MT", "Arial Narrow", Arial, sans-serif;
+    width:100%;
 }
-#personalSec input[type="text"]{
+
+.grid input[type="text"]{
     /* background-color: coral !important; */
     all: unset;
     font-size: 9.5pt;
@@ -88,6 +35,61 @@ Retrieved 2026-12-06, License - CC BY-SA 3.0
     height:12px;
     align-self: center;
     padding: 4px 5px 1px 0;
+}
+
+                        /* PERSONAL SECTION START */
+
+
+ /* 1. NAME  */
+#personalSec .col:first-child{
+    grid-column: span 4;
+    text-wrap: nowrap;
+}
+
+/* FULL NAME */
+#personalSec .col:nth-child(n + 2):nth-child(-n + 3) {
+     /*
+         n = sequence starting at 0  
+        -n + 4 = count backwards starting form 4
+        +2 = start at 2
+        E.g., get every child from 3 to 0 
+    */              
+  grid-column: span 6; /* each col takes the space of 6 columns */
+}
+/* Align Full Name Titles to center */
+#personalSec .col:nth-child(n + 2):nth-child(-n + 4) p{
+    text-align: center;
+}
+
+#personalSec .col:nth-child(4) {
+  grid-column: span 5 !important;
+}
+#personalSec .col:nth-child(n + 8):nth-child(-n + 13) {
+  grid-row-start: 2;
+  grid-column: span 5;
+  border-right: solid 1.5px var(--red);
+}
+#personalSec .col:nth-child(7) {
+
+  grid-column: span 3 !important;
+    border-right: none !important;
+}
+
+#personalSec .col:nth-child(11) {
+    grid-row-start: 2;
+    grid-column: span 6 !important;
+    border-right: none !important;
+
+}
+#personalSec .col:last-child{
+    border-left: solid 1.5px var(--red) !important;
+    border-right: none !important;
+
+}
+
+#personalSec .col:nth-child(-n + 7) {
+        border-bottom:var(--red)  1.5px solid;
+
 }
 
 .col:has(#sex), .col:has(#dob) {
@@ -104,5 +106,30 @@ width: 1002px
 }
 #personalSec {
     display: flex;
+}
+
+                        /* PERSONAL SECTION END */
+                    
+                /* CHARACTERISTICS  SECTION START */
+
+#charSec .col:nth-child(1){
+    grid-column: span 5 !important;
+    grid-row: span 4 !important;
+    border-right: 1.5px solid var(--red);
+    text-transform: uppercase;
+}
+#charSec .col:nth-child(1) .sectionTitle{
+    font-family: "Tw Cen MT Condensed", sans-serif;
+    white-space: nowrap;
+
+}
+#charSec .col:nth-child(1) p{
+    font-size: 6.5pt;
+}
+@media (width <= 402px) {
+    #personalSec, #charSec, #vitalsSec, #talentsSec, #lastSection {
+        display: none;
+    }
+
 }
 
