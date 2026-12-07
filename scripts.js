@@ -1,4 +1,8 @@
-window.onload = createSkills;
+window.onload = function(){ 
+
+    createSkills();
+    loadPersonalInfo();
+} 
 
 function createSkills(){
     const skills = [
@@ -221,4 +225,35 @@ function createSkills(){
     };
 };
 
+// get all the inputs in the personalSec
+const personalInputs = document.querySelectorAll("#personalSec input");
 
+// add an event listener so they update when typing
+personalInputs.forEach(input => 
+{
+    input.addEventListener("input",  savedPersonalInfo);
+    
+});
+
+
+function savedPersonalInfo() {
+    let personalInfo = {};
+
+    personalInputs.forEach(input => {
+        personalInfo[input.id] = input.value;
+    });
+
+    let savedPersonalInfo = JSON.stringify(personalInfo);
+    localStorage.setItem("personalInfo", savedPersonalInfo);
+
+}
+
+function loadPersonalInfo()
+{
+    // || {} means if the variable evaluates to a NULL or undeined or NaN etc set it to an empty object
+    let personalInfo = JSON.parse(localStorage.getItem("personalInfo")) || {};
+
+    personalInputs.forEach(input => {
+        input.value = personalInfo[input.id] || "";
+    });
+}

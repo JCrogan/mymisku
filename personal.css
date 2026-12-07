@@ -15,28 +15,33 @@ Retrieved 2026-12-06, License - CC BY-SA 3.0
   grid-auto-rows: max-content;                   /* height of each row */
   grid-gap: 0px;                         /* gap btwn rows and cols */
 }
+
+ /* 1. NAME  */
 .col:first-child{
     grid-column: span 4;
     text-wrap: nowrap;
 }
 
-.col:nth-child(n + 2):nth-child(-n + 4) {    /*
+/* FULL NAME */
+.col:nth-child(n + 2):nth-child(-n + 4) {
+     /*
          n = sequence starting at 0  
-        -1 = count backwards
-        +3 = start at 3
-
+        -n + 4 = count backwards starting form 4
+        +2 = start at 2
         E.g., get every child from 3 to 0 
     */              
-  grid-column: span 6; /* each col takes the space of 4 columns */
+  grid-column: span 6; /* each col takes the space of 6 columns */
 }
+/* Align Full Name Titles to center */
 .col:nth-child(n + 2):nth-child(-n + 4) p{
     text-align: center;
 
     }
+
 .col:nth-child(n + 8):nth-child(-n + 13) {
   grid-row-start: 2;
   grid-column: span 5;
-  border-right: solid 1px var(--red);
+  border-right: solid 1.5px var(--red);
 }
 .col:nth-child(7) {
 
@@ -51,14 +56,13 @@ Retrieved 2026-12-06, License - CC BY-SA 3.0
 
 }
 .col:last-child{
-    border-left: solid 1px var(--red) !important;
+    border-left: solid 1.5px var(--red) !important;
     border-right: none !important;
 
 }
 .col {
     display: flex;
     flex-direction: column;
-    border-bottom:var(--red)  1px solid;
     /* background-color: lightgreen; */
 
 }
@@ -70,17 +74,20 @@ Retrieved 2026-12-06, License - CC BY-SA 3.0
     margin: 2px;
     line-height: 1
 }
+.col:nth-child(-n + 7) {
+        border-bottom:var(--red)  1.5px solid;
 
+}
 #personalSec input[type="text"]{
     /* background-color: coral !important; */
     all: unset;
-    font-size: 8.5pt;
+    font-size: 9.5pt;
     font-weight: bold;
-    color:var(--text);
-    width:100%;
+    color: black;
+    width:90%;
     height:12px;
-    padding: 0 5px 1px 2px;
-   
+    align-self: center;
+    padding: 4px 5px 1px 0;
 }
 
 .col:has(#sex), .col:has(#dob) {
