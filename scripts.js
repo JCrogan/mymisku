@@ -1,3 +1,13 @@
+document.querySelectorAll('.imageBox input').forEach (input => {
+    input.addEventListener('change', function(){
+        const file = this.files[0];
+        if(file) {
+            const img = this.parentElement.querySelector('img');
+            img.src = URL.createObjectURL(file);
+            img.style.visibility = 'visible';
+        }
+    });
+});
 window.onload = function(){ 
 
     createSkills();
@@ -226,7 +236,7 @@ function createSkills(){
 };
 
 // get all the inputs in the personalSec
-const personalInputs = document.querySelectorAll("#personalSec input, #stuID");
+const personalInputs = document.querySelectorAll("#personalSec input, #stuID, #charDesc");
 
 // add an event listener so they update when typing
 personalInputs.forEach(input => 
@@ -234,6 +244,10 @@ personalInputs.forEach(input =>
     input.addEventListener("input",  savedPersonalInfo);
     
 });
+
+
+
+
 
 
 function savedPersonalInfo() {

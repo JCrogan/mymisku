@@ -19,6 +19,7 @@ nav button{
   
     cursor:pointer;
 }
+
 nav > :hover{
     background-color: var(--background);
     opacity: 85%;

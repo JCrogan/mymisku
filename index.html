@@ -48,9 +48,7 @@
         </div>
             <!-- student id dropdown -->
             <hr>
-            
             <section class="section" id="personalSec">
-            
             <div class="grid">
                 <div class="col">
                     <p class="sectionTitle">1. NAME</p> 
@@ -97,17 +95,31 @@
                 </div>
                 <div class="col">
                     <p class="stuNameComponent">ARCHETYPE</p>
-                    <input type="text"id="archetype">
-                </div>  
-         
+                    <input type="text"id="archetype" placeholder="Write here...">
+                </div> 
+                <!-- START DESCRIPTION SECTION -->
+                <div class="col">
+                    <p class="sectionTitle">2. DESCRIPTION</p>
+                </div> 
+                <div class="col">
+                    <p>(please provide both a physical a description of the student as well as a 
+                        description of their personality) </p>
+                </div>
+                <div class="col">
+                    <textarea id="charDesc"placeholder="Dr. Derek Manse reporting..."></textarea>
+                </div>
             </div>
+         <label class="imageBox">
+            <img src="./continousFormPaper.png" alt="" />
+            <input type="file" accept="image/*" hidden>
+        </label>
 
             </section>
 
              <section class="section" id="charSec">
                 <div class="grid">
                     <div class="col">
-                        <p class="sectionTitle">2. CHARCTERISTICS</p>
+                        <p class="sectionTitle">3. CHARCTERISTICS</p>
                         <p>To the best of your ability assign <br>values to the <br>eight listed <br>characteristics.</p>
                     </div>
                     <div class="col">
