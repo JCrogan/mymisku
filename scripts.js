@@ -4,7 +4,6 @@ document.querySelectorAll('.imageBox input').forEach (input => {
         if(file) {
             const img = this.parentElement.querySelector('img');
             img.src = URL.createObjectURL(file);
-            img.style.visibility = 'visible';
         }
     });
 });

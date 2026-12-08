@@ -62,7 +62,7 @@ section.skillContainer .skillValsTable { max-width: 25px;}
 }
 .skillValsTable tr input[type="text"]{
     all: unset;
-    font-size: 7.5pt;
+    font-size: 8pt;
     max-width:25px;
     text-align: center;
     color:var(--text);
