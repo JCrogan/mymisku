@@ -1,16 +1,14 @@
-document.querySelectorAll('.imageBox input').forEach (input => {
-    input.addEventListener('change', function(){
-        const file = this.files[0];
-        if(file) {
-            const img = this.parentElement.querySelector('img');
-            img.src = URL.createObjectURL(file);
-        }
-    });
-});
+
 window.onload = function(){ 
+
+
 
     createSkills();
     loadPersonalInfo();
+    loadImages();
+
+
+   
 } 
 
 function createSkills(){
@@ -235,19 +233,13 @@ function createSkills(){
 };
 
 // get all the inputs in the personalSec
-const personalInputs = document.querySelectorAll("#personalSec input, #stuID, #charDesc");
+const personalInputs = document.querySelectorAll("#personalSec  input[type='text'], #stuID, #charDesc");
 
 // add an event listener so they update when typing
 personalInputs.forEach(input => 
 {
-    input.addEventListener("input",  savedPersonalInfo);
-    
+    input.addEventListener("input",  savedPersonalInfo);   
 });
-
-
-
-
-
 
 function savedPersonalInfo() {
     let personalInfo = {};
@@ -265,8 +257,52 @@ function loadPersonalInfo()
     // || {} means if the variable evaluates to a NULL or undeined or NaN etc set it to an empty object
     let personalInfo = JSON.parse(localStorage.getItem("personalInfo")) || {};
 
-    personalInputs.forEach(input => {
+    personalInputs.forEach(input => {        
         input.value = personalInfo[input.id] || "";
     });
+    
 
+}
+
+    
+/*     imgInput.forEach (input => {
+        input.addEventListener('change', function()
+        {
+          
+            const file = this.files[0];
+            if(file) {
+                const img = this.parentElement.querySelector('img');
+                img.src = URL.createObjectURL(file);
+            }
+        });
+    }); */
+
+//get the input element
+const imgInput = document.querySelector('.imageBox input[type=file]');
+//get the img element
+const imgElement = document.querySelector('.imageBox img');
+// add a listener looking for if the input changes if so call save images
+imgInput.addEventListener("change", saveImages);
+
+
+function saveImages() {
+    const file = imgInput.files[0];
+    const reader = new FileReader();
+
+    reader.addEventListener("load", ()=>{
+        let images = {};
+        images.img1 = reader.result;
+    
+        localStorage.setItem("images", JSON.stringify(images));
+
+        imgElement.src = images.img1;
+    });
+
+    if(file) {reader.readAsDataURL(file);}
+}
+
+function loadImages(){
+    const images = JSON.parse(localStorage.getItem("images"));
+
+    if(images){imgElement.src = images.img1;}
 }
