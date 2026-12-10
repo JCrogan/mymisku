@@ -1,14 +1,10 @@
 
 window.onload = function(){ 
 
-
-
     createSkills();
     loadPersonalInfo();
     loadImages();
 
-
-   
 } 
 
 function createSkills(){
@@ -264,18 +260,6 @@ function loadPersonalInfo()
 
 }
 
-    
-/*     imgInput.forEach (input => {
-        input.addEventListener('change', function()
-        {
-          
-            const file = this.files[0];
-            if(file) {
-                const img = this.parentElement.querySelector('img');
-                img.src = URL.createObjectURL(file);
-            }
-        });
-    }); */
 
 //get the input element
 const imgInput = document.querySelector('.imageBox input[type=file]');
@@ -306,3 +290,10 @@ function loadImages(){
 
     if(images){imgElement.src = images.img1;}
 }
+
+
+function saveStats(){
+
+}
+
+function loadStats(){}

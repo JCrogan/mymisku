@@ -34,19 +34,19 @@
     border-bottom:solid 1.5px var(--red);
 
 }
-h4{
+.bio h4{
     font-family: "Tw Cen MT", "Century Gothic", Arial, sans-serif;
    color: var(--red);
     text-transform: uppercase;
 }
-.stuNameComponent {
+.bio .stuNameComponent {
     margin:0;
     display: flex;
     flex-direction: column;
     height:max-content;
 }
 
-.stuNameComponent input{ padding-bottom: 0px; line-height:1; height: 12px; width: 100%;}
+.bio .stuNameComponent input{ padding-bottom: 0px; line-height:1; height: 12px; width: 100%;}
 #lastName input, #firstName input, #middleName input{text-align: left; flex: 1 1 0; min-width: 0;}
 #lastName, #firstName, #middleName{flex: 1 1 0;}
 #lastName::before, #firstName::before, #middleName::before{text-align: center; margin-left:0;}

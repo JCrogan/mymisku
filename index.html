@@ -4,8 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="styles3.css">
-        <link rel="stylesheet" href="nav.css">
-        <link rel="stylesheet" href="personal.css">
+        <link rel="stylesheet" href="bio.css">
         <title>myMiskU</title>
     </head>
     <body> 
@@ -122,9 +121,71 @@
                         <p class="sectionTitle">3. CHARCTERISTICS</p>
                         <p>To the best of your ability assign <br>values to the <br>eight listed <br>characteristics.</p>
                     </div>
-                    <div class="col">
-                        <p class="stuNameComponent">ARCHETYPE</p>
-                        <input type="text"id="archetype">
+                    <div class="col" id="charTable">
+                        <p class="stuNameComponent"></p>
+                 <!--        <div class="skill">
+                            <table class="skillValsTable">
+                                <tbody>
+                                    <tr class="skillVals">
+                                        <td><input type="text" class="reg" maxlength="3"></td>
+                                        <td><input type="text" class="half" readonly="" tabindex="-1"></td>
+                                        <td><input type="text" class="fifth" readonly="" tabindex="-1"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div> -->
+                         <table class="skillValsTable">
+                        <tr class="skillVals">
+                            <td><h4>Strength</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>
+                        <tr class="skillVals">
+                            <td><h4>Constitution</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>
+                        <tr class="skillVals">
+                            <td><h4>Dexterity</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr> 
+                        <tr class="skillVals">
+                            <td><h4>Intelligence</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>                                                                                                           
+                    </table>
+                    <table class="skillValsTable">
+                        <tr class="skillVals">
+                            <td><h4>Size</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>   
+                        <tr class="skillVals">
+                            <td><h4>Power</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>                            
+                        <tr class="skillVals">
+                            <td><h4>Apperance</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr> 
+                        <tr class="skillVals">
+                            <td><h4>Education</h4></td>
+                            <td><input type="text" class="reg" maxlength="3"></td>
+                            <td><input type="text" class="half" readonly tabindex="-1"></td>
+                            <td><input type="text" class="fifth" readonly tabindex="-1"></td>
+                        </tr>                            
+                    </table>
                     </div> 
                 </div>
 
@@ -132,11 +193,54 @@
             </section>
 
              <section class="section" id="vitalsSec">
-                <h4>3. Health Records</h4>
+                <div class="grid">
+                    <div class="col">
+                        <p class="sectionTitle">4. VITALS</p> 
+                    </div>
+                <div class="col">
+                    <p class="stuNameComponent">Health (max)</p>
+                    <input type="text"id="hpTotal" readonly>
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">(current)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">Sanity (starting)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">(current)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">(mental break)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">(insane)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">Luck (starting)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">(current)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">Magic Points (starting)</p>
+                    <input type="text"id="hpTotal">
+                </div>
+                <div class="col">
+                    <p class="stuNameComponent">(insane)</p>
+                    <input type="text"id="hpTotal">
+                </div>
             </section>
 
              <section class="section" id="talentsSec">
-                <h4>4. Talents</h4>
+                <h4>4. Talents - maybe put these after skills </h4>
             </section>
 
             <section class="section" style="border:none;">
@@ -144,10 +248,10 @@
                 <section class="skillContainer"></section>
             </section>
 
-            <section class="section" id="lastSection">
+<!--             <section class="section" id="lastSection">
                 <h4>6. Signature </h4>
                 <p style="font-size: 7pt;">roommate selection for other players?</p>
-            </section>
+            </section> -->
 
             <footer>
                 <div>
